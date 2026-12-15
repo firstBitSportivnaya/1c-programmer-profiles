@@ -52,7 +52,7 @@ npm run dev
 - [Стек, сессия, база, интерфейс и ограничения сборки](docs/engineering-decisions.md)
 - [Архитектура приложения: браузер, Next.js, сессия, SQLite](.archify/architecture/architecture.html). Исходник — [architecture.json](.archify/architecture/architecture.json). К оформлению экранов схема не относится.
 - Те же ограничения для правок в Cursor: [.cursor/rules/](.cursor/rules/).
-- [Доработка по issue: роли, проверки, pull request, выкладка](docs/workflow.md). Инструкции агентам — [AGENTS.md](AGENTS.md).
+- [Доработка по spec-kit: роли, проверки, pull request, выкладка](docs/workflow.md). Норма — [.specify/memory/constitution.md](.specify/memory/constitution.md). Инструкции агентам — [AGENTS.md](AGENTS.md).
 
 ## Лицензия
 

@@ -1,0 +1,20 @@
+{
+  "version": "1.5.0",
+  "integration_state_schema": 1,
+  "installed_integrations": [
+    "grok",
+    "cursor-agent"
+  ],
+  "integration_settings": {
+    "grok": {
+      "script": "ps",
+      "invoke_separator": "-"
+    },
+    "cursor-agent": {
+      "script": "ps",
+      "invoke_separator": "-"
+    }
+  },
+  "integration": "grok",
+  "default_integration": "grok"
+}
