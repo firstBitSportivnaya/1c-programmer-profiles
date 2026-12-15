@@ -7,7 +7,7 @@ description: Ведёт доработку этого репозитория п�
 
 Порядок действий — `AGENTS.md` в корне, норма — `.specify/memory/constitution.md`, процесс и проверки — `docs/workflow.md`. Этот skill только добавляет то, что относится к Cursor.
 
-Код, тесты, seed, ADR и правила не менять, пока нет `specs/<ветка>/spec.md`, `plan.md` и `tasks.md`. «Сделай issue N» — прочитать issue и провести текст через `/speckit-specify`, затем plan, tasks и analyze. Ветка — та, которую создал spec-kit, от свежего `origin/main`.
+Код, тесты, seed, ADR и правила не менять, пока нет `specs/<ветка>/spec.md`, `plan.md` и `tasks.md`. «Сделай issue N» — прочитать issue и провести текст через `/speckit-specify`, затем plan, tasks и analyze. Ветка `NNN-краткое-имя` от свежего `origin/main`. Хука `before_specify` нет: её создаёт агент до записи спеки.
 
 ## GitHub в Cursor
 

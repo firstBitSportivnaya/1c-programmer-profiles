@@ -80,7 +80,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Phase 1: Setup tasks (project initialization)
    - Phase 2: Foundational tasks (blocking prerequisites for all user stories)
    - Phase 3+: One phase per user story (in priority order from spec.md)
-   - Each phase includes: story goal, independent test criteria, tests (if requested), implementation tasks
+   - Each phase includes: story goal, independent test criteria, tests, and implementation tasks. For a screen story, add an e2e task in `e2e/` for every acceptance scenario, including one negative case, even when the spec does not ask for TDD. Deploy and documentation use the manual or script check named in the spec instead of e2e. Other tests stay optional unless the spec or the user requests them.
    - Final Phase: Polish & cross-cutting concerns
    - All tasks must follow the strict checklist format (see Task Generation Rules below)
    - Clear file paths for each task
@@ -141,7 +141,7 @@ The tasks.md should be immediately executable - each task must be specific enoug
 
 **CRITICAL**: Tasks MUST be organized by user story to enable independent implementation and testing.
 
-**Tests are OPTIONAL**: Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach.
+**Screen e2e tasks are required**: For a screen feature, every acceptance scenario in `spec.md` gets an e2e task in `e2e/`, including one negative case, even when the specification does not ask for tests or TDD. Deploy and documentation features use the manual or script check named in the spec instead of e2e. Other test tasks stay optional unless the specification or the user requests them. This follows `.specify/memory/constitution.md` (Acceptance Is Tested) and overrides the generic "tests only if requested" rule.
 
 ### Checklist Format (REQUIRED)
 
@@ -183,12 +183,12 @@ Every task MUST strictly follow this format:
      - Models needed for that story
      - Services needed for that story
      - Interfaces/UI needed for that story
-     - If tests requested: Tests specific to that story
+     - Screen acceptance scenarios: an e2e task in `e2e/` for each, including a negative case; other tests only if requested
    - Mark story dependencies (most stories should be independent)
 
 2. **From Contracts**:
    - Map each interface contract → to the user story it serves
-   - If tests requested: Each interface contract → contract test task [P] before implementation in that story's phase
+   - Each interface contract → an e2e task when the story is a screen; other contract tests only if requested, before implementation in that story's phase
 
 3. **From Data Model**:
    - Map each entity to the user story(ies) that need it
@@ -209,7 +209,7 @@ Every task MUST strictly follow this format:
 - **Phase 1**: Setup (project initialization)
 - **Phase 2**: Foundational (blocking prerequisites - MUST complete before user stories)
 - **Phase 3+**: User Stories in priority order (P1, P2, P3...)
-  - Within each story: Tests (if requested) → Models → Services → Endpoints → Integration
+  - Within each story: e2e for each screen acceptance scenario (or the named manual check for deploy and documentation) → Models → Services → Endpoints → Integration
   - Each phase should be a complete, independently testable increment
 - **Final Phase**: Polish & Cross-Cutting Concerns
 

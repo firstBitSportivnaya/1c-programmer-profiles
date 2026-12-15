@@ -42,8 +42,9 @@ programmer, senior, lead, architect, team-lead. Профиль стажёра о
 
 ### V. Protected Main
 
-Работа идёт в ветке, которую создал spec-kit от свежего `origin/main`
-(`NNN-краткое-имя`). В `main` не коммитят. Агент открывает pull request
+Работа идёт в ветке `NNN-краткое-имя` от свежего `origin/main`. Её создаёт
+агент на `/speckit-specify` до записи спеки, если хук её ещё не создал.
+В `main` не коммитят. Агент открывает pull request
 и не делает merge. После ссылки на pull request и итога `verify` правки
 по ревью, merge и выкладка — только по запросу человека.
 
@@ -83,4 +84,4 @@ GitHub issue.
 описывают шаги и команды и не возвращают гейт «без номера issue файлы
 не менять».
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
+**Version**: 1.0.1 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15

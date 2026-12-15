@@ -71,11 +71,18 @@ Given that feature description, do this:
      - "Create a dashboard for analytics" → "analytics-dashboard"
      - "Fix payment processing timeout bug" → "fix-payment-timeout"
 
-2. **Branch creation** (optional, via hook):
+2. **Branch creation** (required before any spec file is written):
 
-   If a `before_specify` hook ran successfully in the Pre-Execution Checks above, it will have created/switched to a git branch and output JSON containing `BRANCH_NAME` and `FEATURE_NUM`. Note these values for reference, but the branch name does **not** dictate the spec directory name.
+   In this repository the git branch and the spec directory share one name, `NNN-short-name`, taken from `origin/main`.
 
-   If the user explicitly provided `GIT_BRANCH_NAME`, pass it through to the hook so the branch script uses the exact value as the branch name (bypassing all prefix/suffix generation).
+   If a `before_specify` hook already created that branch and checked it out, do not create another. Note `BRANCH_NAME` and `FEATURE_NUM` from its JSON.
+
+   Otherwise create the branch before writing `specs/` or `.specify/feature.json`. Do not write the spec while the current branch is `main`:
+   - `git fetch origin`
+   - `git checkout -b <NNN-short-name> origin/main`
+   - If that branch is already the current branch, stay on it.
+
+   If the user explicitly provided `GIT_BRANCH_NAME`, use that exact name.
 
 3. **Create the spec feature directory**:
 
@@ -94,7 +101,8 @@ Given that feature description, do this:
    **Create the directory and spec file**:
    - Run `.specify/scripts/powershell/resolve-template.ps1 spec-template -Json` from the repository root and parse `TEMPLATE_CONTENT` as the active `spec-template`. The shared resolver composes project overrides, preset layers, and extension layers over the core template, including `append`, `prepend`, and `wrap` strategies. If it fails, stop and report the resolution error; do not continue with only one contributing template layer.
    - `mkdir -p SPECIFY_FEATURE_DIRECTORY`
-   - Write `TEMPLATE_CONTENT` to `SPECIFY_FEATURE_DIRECTORY/spec.md` as the starting point. Do not copy a template file from disk instead: when a preset composes `spec-template`, no single file holds the full template.
+   - If `spec.md` already exists, read it first and do not replace it with the template. Step 7 edits that text and changes only what was requested.
+   - If `spec.md` does not exist, write `TEMPLATE_CONTENT` to `SPECIFY_FEATURE_DIRECTORY/spec.md` as the starting point. Do not copy a template file from disk instead: when a preset composes `spec-template`, no single file holds the full template.
    - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/spec.md`
    - Persist the resolved path to `.specify/feature.json`:
      ```json
@@ -107,7 +115,7 @@ Given that feature description, do this:
 
    **IMPORTANT**:
    - You must only create one feature per `/speckit-specify` invocation
-   - The spec directory name and the git branch name are independent — they may be the same but that is the user's choice
+   - In this repository the spec directory name and the git branch name are the same `NNN-short-name`
    - The spec directory and file are always created by this command, never by the hook
 
 4. Use `TEMPLATE_CONTENT` to understand required sections.
@@ -139,7 +147,7 @@ Given that feature description, do this:
     7. Identify Key Entities (if data involved)
     8. Return: SUCCESS (spec ready for planning)
 
-7. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
+7. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings. When `spec.md` already existed, keep its current text and apply only the requested edits. Do not replace that file with a freshly filled blank template.
 
 8. **Specification Quality Validation**: After writing the initial spec, validate it against quality criteria:
 
@@ -276,7 +284,7 @@ Report completion to the user with:
 - Checklist results summary
 - Readiness for the next phase (`/speckit-clarify` or `/speckit-plan`)
 
-**NOTE:** Branch creation is handled by the `before_specify` hook (git extension). Spec directory and file creation are always handled by this core command.
+**NOTE:** In this repository the agent creates the feature branch before writing the spec when no `before_specify` hook has already done so. Spec directory and file creation are always handled by this core command. An existing `spec.md` is edited, not replaced by the template.
 
 ## Quick Guidelines
 
