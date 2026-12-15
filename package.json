@@ -13,6 +13,8 @@
     "review:summary": "node scripts/review-summary.mjs",
     "db:seed": "tsx scripts/seed.ts",
     "db:sync-catalog": "tsx scripts/sync-catalog.ts",
+    "db:fill-catalog": "tsx scripts/fill-catalog.ts",
+    "check:fill-catalog": "tsx scripts/check-fill-catalog.ts",
     "check:seed": "tsx scripts/check-seed.ts",
     "check:schema": "tsx scripts/check-schema.ts",
     "check:indexes": "tsx scripts/check-indexes.ts",

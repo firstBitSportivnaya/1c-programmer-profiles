@@ -1,0 +1,152 @@
+/**
+ * Два прохода добавочного каталога на одной базе.
+ * Сначала seed этой ветки, затем из базы убираются новые должности ветки,
+ * чтобы первый проход снова их вставил, а второй не добавил ничего.
+ * Сотрудник, план и профиль программиста должны остаться прежними.
+ */
+import { spawnSync } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
+import { getSqlite, now, resetDbConnection } from "../src/db";
+import { removeDatabase } from "./lib/sqlite-tools";
+import { ensureMissingCatalog } from "./upgrade-base";
+
+const NEW_JOBS = ["se-intern", "se-junior", "se-engineer", "se-senior", "se-lead"];
+const NEW_COMPETENCIES = [
+  "comp-inzhenernaya-samostoyatelnost-1s",
+  "comp-sistemnyi-analiz-resheniya",
+  "comp-biznes-analiz-resheniya",
+  "comp-se-vyyasnenie-potrebnosti",
+  "comp-se-realizaciya-i-priemka",
+  "group-engineering-1c",
+  "group-system-analysis",
+  "group-business-analysis",
+];
+const NEW_ASSIGNMENTS = ["asg-se-engineering", "asg-se-systems", "asg-se-business"];
+
+function placeholders(ids: string[]) {
+  return ids.map(() => "?").join(", ");
+}
+
+function fingerprint() {
+  const sqlite = getSqlite();
+  const programmer = sqlite
+    .prepare(
+      `SELECT ps.competency_id AS competencyId, ps.level AS level, ps.criteria AS criteria, ps.sort_order AS sortOrder
+       FROM profile_skills ps
+       JOIN profiles p ON p.id = ps.profile_id
+       WHERE p.job_id = 'programmer'
+       ORDER BY ps.sort_order, ps.competency_id`,
+    )
+    .all();
+  const employee = sqlite.prepare("SELECT id, login, name, job_id AS jobId FROM employees WHERE id = 'emp-keep'").get();
+  const plan = sqlite
+    .prepare(
+      "SELECT id, employee_id AS employeeId, source_job_id AS sourceJobId, target_job_id AS targetJobId, status FROM idps WHERE id = 'idp-keep'",
+    )
+    .get();
+  const keptJobs = sqlite
+    .prepare(`SELECT id, name, rank_order AS rankOrder, lane FROM jobs WHERE id NOT IN (${placeholders(NEW_JOBS)}) ORDER BY id`)
+    .all(...NEW_JOBS);
+  return JSON.stringify({ programmer, employee, plan, keptJobs });
+}
+
+function stripNewCatalog() {
+  const sqlite = getSqlite();
+  const jobs = placeholders(NEW_JOBS);
+  const competencies = placeholders(NEW_COMPETENCIES);
+  const assignments = placeholders(NEW_ASSIGNMENTS);
+  sqlite
+    .prepare(`DELETE FROM idp_assignments WHERE id IN (${assignments})`)
+    .run(...NEW_ASSIGNMENTS);
+  sqlite
+    .prepare(`DELETE FROM competency_links WHERE competency_id IN (${competencies})`)
+    .run(...NEW_COMPETENCIES);
+  sqlite
+    .prepare(`DELETE FROM profile_skills WHERE competency_id IN (${competencies})`)
+    .run(...NEW_COMPETENCIES);
+  sqlite
+    .prepare(
+      `DELETE FROM profile_skills WHERE profile_id IN (SELECT id FROM profiles WHERE job_id IN (${jobs}))`,
+    )
+    .run(...NEW_JOBS);
+  sqlite
+    .prepare(`DELETE FROM profiles WHERE job_id IN (${jobs})`)
+    .run(...NEW_JOBS);
+  sqlite
+    .prepare(`DELETE FROM job_transitions WHERE from_job_id IN (${jobs}) OR to_job_id IN (${jobs})`)
+    .run(...NEW_JOBS, ...NEW_JOBS);
+  sqlite
+    .prepare(`DELETE FROM competencies WHERE id IN (${competencies}) AND parent_id IS NOT NULL`)
+    .run(...NEW_COMPETENCIES);
+  sqlite
+    .prepare(`DELETE FROM competencies WHERE id IN (${competencies})`)
+    .run(...NEW_COMPETENCIES);
+  sqlite.prepare(`DELETE FROM jobs WHERE id IN (${jobs})`).run(...NEW_JOBS);
+}
+
+function main() {
+  const file = path.join(os.tmpdir(), `check-fill-catalog-${process.pid}-${Date.now()}.sqlite`);
+  const errors: string[] = [];
+  try {
+    const seeded = spawnSync("npm", ["run", "db:seed"], {
+      cwd: process.cwd(),
+      env: { ...process.env, DB_PATH: file },
+      shell: process.platform === "win32",
+      encoding: "utf8",
+    });
+    if (seeded.status !== 0) {
+      throw new Error(seeded.stderr || seeded.stdout || "db:seed failed");
+    }
+    process.env.DB_PATH = file;
+    resetDbConnection();
+    const sqlite = getSqlite();
+    sqlite
+      .prepare(
+        `INSERT INTO employees (id, login, name, password_hash, job_id, manager_id, is_admin, is_active, session_version, updated_at)
+         VALUES ('emp-keep', 'keep', 'Keep', 'not-a-password', 'programmer', NULL, 0, 1, 0, 1)`,
+      )
+      .run();
+    sqlite
+      .prepare(
+        `INSERT INTO idps (id, employee_id, source_job_id, target_job_id, created_by_id, period_start, period_end, status, updated_at)
+         VALUES ('idp-keep', 'emp-keep', 'programmer', 'senior', 'emp-keep', '2026-01-01', '2026-06-01', 'active', 1)`,
+      )
+      .run();
+    stripNewCatalog();
+    const before = fingerprint();
+    const first = ensureMissingCatalog(now());
+    const expected = { jobs: 5, competencies: 8, profiles: 5, transitions: 11, assignments: 3 };
+    for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
+      if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
+    }
+    const second = ensureMissingCatalog(now());
+    for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
+      if (second[key] !== 0) errors.push(`повторный проход ${key}: ${second[key]}, ожидалось 0`);
+    }
+    if (fingerprint() !== before) errors.push("сотрудник, план или прежний профиль изменились");
+    for (const id of NEW_JOBS) {
+      const row = sqlite.prepare("SELECT COUNT(*) AS n FROM jobs WHERE id = ?").get(id) as { n: number };
+      if (row.n !== 1) errors.push(`должность ${id}: ${row.n}`);
+    }
+    for (const id of NEW_ASSIGNMENTS) {
+      const row = sqlite.prepare("SELECT COUNT(*) AS n FROM idp_assignments WHERE id = ?").get(id) as { n: number };
+      if (row.n !== 1) errors.push(`задание ${id}: ${row.n}`);
+    }
+    console.log(
+      `fill ok jobs=${first.jobs} competencies=${first.competencies} profiles=${first.profiles} transitions=${first.transitions} assignments=${first.assignments} repeat=0`,
+    );
+  } catch (error) {
+    errors.push(error instanceof Error ? error.message : String(error));
+  } finally {
+    resetDbConnection();
+    removeDatabase(file);
+  }
+  if (errors.length > 0) {
+    console.error(`fill-catalog: ${errors.length} нарушений`);
+    for (const error of errors) console.error(`- ${error}`);
+    process.exit(1);
+  }
+}
+
+main();

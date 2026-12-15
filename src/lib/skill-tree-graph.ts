@@ -47,13 +47,13 @@ export const PREREQUISITES: readonly (readonly [parent: string, child: string])[
   ["comp-model-dannyh-i-proektirovanie-registrov", "comp-proektirovanie-dorabotok-konfiguracii"],
   ["comp-proektirovanie-dorabotok-konfiguracii", "comp-dokumentirovanie-arhitektury"],
   ["comp-proektirovanie-dorabotok-konfiguracii", "comp-sistemnyi-analiz-resheniya"],
+  ["comp-proektirovanie-dorabotok-konfiguracii", "comp-biznes-analiz-resheniya"],
   ["comp-dokumentirovanie-arhitektury", "comp-arhitektura-resheniya-granicy-sistem-i-konturov"],
   ["comp-arhitektura-resheniya-granicy-sistem-i-konturov", "comp-nefunkcionalnye-trebovaniya-i-sravnenie-reshenii"],
 
   // Коммуникация и менторинг
   ["comp-gramotnaya-pismennaya-rech", "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki"],
   ["comp-kommunikabelnost", "comp-effektivnoe-vzaimodeistvie-v-komande"],
-  ["comp-effektivnoe-vzaimodeistvie-v-komande", "comp-biznes-analiz-resheniya"],
   ["comp-effektivnoe-vzaimodeistvie-v-komande", "comp-nastavnichestvo-i-peredacha-znanii"],
   ["comp-nastavnichestvo-i-peredacha-znanii", "comp-upravlenie-komandoi"],
 

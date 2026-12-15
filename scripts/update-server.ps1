@@ -1,7 +1,8 @@
 # Stop ProfilesNext, snapshot the database, pull main, check the migration, rebuild, start the service.
 # IIS keeps proxying; this script updates the Node app folder, not the IIS site folder.
-# The live database is modified only with -SyncCatalog: competencies and profiles are rewritten from seed/data.json.
-# Employees, IDPs and assignments stay. Restoring a snapshot is a manual step, see docs/update-server.md.
+# After a successful build the script inserts missing catalog rows into the live database.
+# -SyncCatalog still rewrites competencies and profiles from seed/data.json.
+# Employees and IDPs stay. Restoring a snapshot is a manual step, see docs/update-server.md.
 #Requires -RunAsAdministrator
 
 param(
@@ -217,6 +218,12 @@ if ($LASTEXITCODE -ne 0) {
 
 if (-not (Test-Path $envFile)) {
   Restore-Previous ".env.local"
+}
+
+Write-Host "Fill missing catalog"
+& npm.cmd run db:fill-catalog -- $db
+if ($LASTEXITCODE -ne 0) {
+  Restore-Previous "fill-catalog"
 }
 
 if ($SyncCatalog) {

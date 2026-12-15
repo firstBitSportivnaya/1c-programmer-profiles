@@ -67,7 +67,7 @@ test("карточка новой должности показывает ожи
     await technical.getByText("DevOps", { exact: true }).click();
     await technical.getByText("Инструменты ИИ", { exact: true }).click();
     await expect(
-      technical.locator(".skill-criteria.print-hide", { hasText: /принял или исправил|принято или исправлено/ }),
+      technical.getByRole("paragraph").filter({ hasText: /принял или исправил|принято или исправлено/ }),
     ).toBeVisible();
     for (const title of VECTORS) {
       const vector = page.locator("[data-vector]", { hasText: title });

@@ -31,7 +31,7 @@ const ROW_H = 66;
 const LANE_X: Record<Job["lane"], number> = {
   executor: 72,
   manager: 948,
-  other: 1248,
+  other: 1568,
 };
 
 const LAYOUT: Record<string, { x: number; y: number }> = {

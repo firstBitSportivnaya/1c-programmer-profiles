@@ -29,8 +29,8 @@
 ## Phase 4: Норма и обновление базы
 
 - [x] T010 Расширить список заполненных профилей до двенадцати в `scripts/check-seed.ts`, `.specify/memory/constitution.md`, `AGENTS.md`, `docs/workflow.md`, `docs/engineering-decisions.md`, `CONTEXT.md` (FR-011)
-- [x] T011 [US4] Идемпотентно добавлять новые должности, компетенции, профили, строки и переходы в `scripts/upgrade-base.ts` (FR-010)
-- [x] T012 [US4] Прогнать `npm run check:upgrade` дважды на копии и записать вывод для pull request (SC-005)
+- [x] T011 [US4] Идемпотентно добавлять новые должности, компетенции, профили, строки, переходы и задания направлений в `scripts/upgrade-base.ts` и ставить их командой `npm run db:fill-catalog` из `scripts/update-server.ps1` (FR-010)
+- [x] T012 [US4] Прогнать `npm run check:fill-catalog`: два прохода на одной базе, новые id по одному разу, прежние сотрудник, план и профиль на месте (SC-005)
 
 ## Dependencies
 

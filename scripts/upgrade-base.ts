@@ -32,6 +32,7 @@ import {
   profiles,
 } from "../src/db/schema";
 import { hashPassword } from "../src/lib/password";
+import { SOLUTION_ASSIGNMENTS } from "./solution-assignments";
 
 type TargetSkill = { competencyId: string; competencyName: string; level: number | null };
 
@@ -92,13 +93,13 @@ type CatalogSeed = {
 };
 
 /**
- * Добавляет из seed должности, компетенции, профили, строки и переходы, которых ещё нет.
+ * Добавляет из seed должности, компетенции, профили, строки, переходы и задания направлений, которых ещё нет.
  * Уже существующие строки не переписывает: люди, планы и старые профили остаются.
  */
 export function ensureMissingCatalog(stamp: number) {
   const data = JSON.parse(fs.readFileSync(path.join("seed", "data.json"), "utf8")) as CatalogSeed;
   const db = getDb();
-  const added = { jobs: 0, competencies: 0, profiles: 0, transitions: 0 };
+  const added = { jobs: 0, competencies: 0, profiles: 0, transitions: 0, assignments: 0 };
   const presentJobs = new Set(db.select({ id: jobs.id }).from(jobs).all().map((row) => row.id));
   for (const job of data.jobs) {
     if (presentJobs.has(job.id)) continue;
@@ -156,6 +157,17 @@ export function ensureMissingCatalog(stamp: number) {
     db.insert(jobTransitions).values(transition).run();
     added.transitions += 1;
   }
+  const presentAssignments = new Set(
+    db.select({ id: idpAssignments.id }).from(idpAssignments).all().map((row) => row.id),
+  );
+  for (const row of SOLUTION_ASSIGNMENTS) {
+    if (presentAssignments.has(row.id) || !presentCompetencies.has(row.competencyId)) continue;
+    db.insert(idpAssignments)
+      .values({ ...row, archived: 0, updatedAt: stamp })
+      .run();
+    presentAssignments.add(row.id);
+    added.assignments += 1;
+  }
   return added;
 }
 
@@ -168,7 +180,7 @@ function main() {
   const password = hashPassword("upgrade-base-password");
   const skills = targetSkills("programmer", 3);
 
-  const catalog = { jobs: 0, competencies: 0, profiles: 0, transitions: 0 };
+  const catalog = { jobs: 0, competencies: 0, profiles: 0, transitions: 0, assignments: 0 };
   getSqlite()
     .transaction(() => {
       const added = ensureMissingCatalog(t);
@@ -176,6 +188,7 @@ function main() {
       catalog.competencies = added.competencies;
       catalog.profiles = added.profiles;
       catalog.transitions = added.transitions;
+      catalog.assignments = added.assignments;
       db.insert(employees)
         .values([
           { id: "emp-admin", login: "admin", name: "Админ", passwordHash: password, jobId: "team-lead", managerId: null, isAdmin: 1, isActive: 1, sessionVersion: 0, updatedAt: t },
@@ -332,7 +345,7 @@ function main() {
     "upgrade base: employees=4 idps=2 idp_assignments=3 idp_pool=3 idp_items=3 employee_competency_marks=2 competency_links=2 idp_assignment_questions=1 idp_item_questions=1 idp_item_attempts=1 achievements=30 employee_achievements=2 employee_competency_confirmations=2 suggestions=0",
   );
   console.log(
-    `catalog added jobs=${catalog.jobs} competencies=${catalog.competencies} profiles=${catalog.profiles} transitions=${catalog.transitions}`,
+    `catalog added jobs=${catalog.jobs} competencies=${catalog.competencies} profiles=${catalog.profiles} transitions=${catalog.transitions} assignments=${catalog.assignments}`,
   );
 }
 
