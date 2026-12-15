@@ -25,7 +25,10 @@ test("гость видит схему, ссылки на семь заполн�
   for (const [id, name] of PROFILED) {
     await expectJobLinks(page, name, `/jobs/${id}/profile`);
   }
-  await expectJobLinks(page, "Программист-консультант", "/jobs/consultant");
+  await expectJobLinks(page, "Технический руководитель проектов", "/jobs/tech-pm");
+  for (const name of ["Программист-консультант", "DevOps инженер", "Наставник", "Функциональный эксперт"]) {
+    await expect(page.getByRole("link", { name, exact: true })).toHaveCount(0);
+  }
 });
 
 test("должность с профилем — одна страница: сведения, следующие должности и три блока", async ({ page }) => {
@@ -53,15 +56,15 @@ test("адрес должности с профилем сразу открыв�
 });
 
 test("должность без профиля остаётся карточкой, гость не создаёт профиль", async ({ page }) => {
-  await page.goto("/jobs/consultant");
-  await expect(page).toHaveURL(/\/jobs\/consultant$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Программист-консультант" })).toBeVisible();
+  await page.goto("/jobs/tech-pm");
+  await expect(page).toHaveURL(/\/jobs\/tech-pm$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Технический руководитель проектов" })).toBeVisible();
   await expect(page.getByText("Профиль не заполнен.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Создать пустой профиль" })).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 2, name: "Правка должности" })).toHaveCount(0);
 
-  await page.goto("/jobs/consultant/profile");
-  await expect(page).toHaveURL(/\/jobs\/consultant$/);
+  await page.goto("/jobs/tech-pm/profile");
+  await expect(page).toHaveURL(/\/jobs\/tech-pm$/);
 });
 
 test("гость не видит правку должности на странице профиля", async ({ page }) => {

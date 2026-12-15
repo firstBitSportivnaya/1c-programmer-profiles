@@ -306,7 +306,7 @@ test("админ заводит сотрудников, ИПР, строки п�
   outsidePlanPath = await createPlan(page, OUTSIDE, "programmer");
 
   await createStaff(page, ALONE, "junior");
-  await createStaff(page, EMPTY, "consultant");
+  await createStaff(page, EMPTY, "tech-pm");
 
   await page.goto("/admin/competencies");
   await page.getByRole("link", { name: PROGRAMMING.name, exact: true }).click();

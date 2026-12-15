@@ -171,6 +171,41 @@ export function ensureMissingCatalog(stamp: number) {
   return added;
 }
 
+/** Должности специализаций, снятые со схемы, пока для них нет отдельной рамки. */
+export const RETIRED_SIDE_ROLES = ["consultant", "mentor", "devops", "functional-expert"] as const;
+
+/**
+ * Удаляет снятые должности и их переходы, если на них нет сотрудников и планов.
+ * Занятую должность не трогает и останавливает обновление.
+ */
+export function retireSideRoles(): string[] {
+  const sqlite = getSqlite();
+  const removed: string[] = [];
+  for (const id of RETIRED_SIDE_ROLES) {
+    const row = sqlite.prepare("SELECT id FROM jobs WHERE id = ?").get(id) as { id: string } | undefined;
+    if (!row) continue;
+    const people = sqlite.prepare("SELECT login FROM employees WHERE job_id = ?").all(id) as { login: string }[];
+    const plans = sqlite
+      .prepare("SELECT id FROM idps WHERE source_job_id = ? OR target_job_id = ?")
+      .all(id, id) as { id: string }[];
+    if (people.length > 0 || plans.length > 0) {
+      const who = people.map((person) => person.login).join(", ");
+      const which = plans.map((plan) => plan.id).join(", ");
+      throw new Error(
+        `Должность ${id} не снята: сотрудники [${who}] планы [${which}]. Переведите их на другую должность и повторите обновление.`,
+      );
+    }
+    sqlite.prepare("DELETE FROM job_transitions WHERE from_job_id = ? OR to_job_id = ?").run(id, id);
+    sqlite
+      .prepare("DELETE FROM profile_skills WHERE profile_id IN (SELECT id FROM profiles WHERE job_id = ?)")
+      .run(id);
+    sqlite.prepare("DELETE FROM profiles WHERE job_id = ?").run(id);
+    sqlite.prepare("DELETE FROM jobs WHERE id = ?").run(id);
+    removed.push(id);
+  }
+  return removed;
+}
+
 function main() {
   assertSafeDbPath();
   // migrate() создаёт таблицу предложений. На базе для обновления она остаётся пустой.

@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { getSqlite, now, resetDbConnection } from "../src/db";
 import { removeDatabase } from "./lib/sqlite-tools";
-import { ensureMissingCatalog } from "./upgrade-base";
+import { ensureMissingCatalog, retireSideRoles } from "./upgrade-base";
 
 const NEW_JOBS = ["se-intern", "se-junior", "se-engineer", "se-senior", "se-lead"];
 const NEW_COMPETENCIES = [
@@ -132,6 +132,51 @@ function main() {
     for (const id of NEW_ASSIGNMENTS) {
       const row = sqlite.prepare("SELECT COUNT(*) AS n FROM idp_assignments WHERE id = ?").get(id) as { n: number };
       if (row.n !== 1) errors.push(`задание ${id}: ${row.n}`);
+    }
+    sqlite
+      .prepare(
+        `INSERT INTO jobs (id, name, rank_order, lane, years_required, professional_standard, updated_at)
+         VALUES ('consultant', 'Программист-консультант', 45, 'executor', NULL, NULL, 1),
+                ('mentor', 'Наставник', 55, 'executor', NULL, NULL, 1),
+                ('devops', 'DevOps инженер', 55, 'executor', NULL, NULL, 1),
+                ('functional-expert', 'Функциональный эксперт', 55, 'executor', NULL, NULL, 1)`,
+      )
+      .run();
+    sqlite
+      .prepare(
+        `INSERT INTO job_transitions (from_job_id, to_job_id, kind) VALUES ('lead', 'mentor', 'linear')`,
+      )
+      .run();
+    const retired = retireSideRoles();
+    if (retired.length !== 4) errors.push(`снято должностей ${retired.length}, ожидалось 4`);
+    const left = sqlite
+      .prepare(
+        "SELECT COUNT(*) AS n FROM jobs WHERE id IN ('consultant', 'mentor', 'devops', 'functional-expert')",
+      )
+      .get() as { n: number };
+    if (left.n !== 0) errors.push(`снятые должности остались: ${left.n}`);
+    const edge = sqlite
+      .prepare("SELECT COUNT(*) AS n FROM job_transitions WHERE to_job_id = 'mentor'")
+      .get() as { n: number };
+    if (edge.n !== 0) errors.push("переход на снятую должность остался");
+    sqlite
+      .prepare(
+        `INSERT INTO jobs (id, name, rank_order, lane, years_required, professional_standard, updated_at)
+         VALUES ('consultant', 'Программист-консультант', 45, 'executor', NULL, NULL, 1)`,
+      )
+      .run();
+    sqlite
+      .prepare(
+        `INSERT INTO employees (id, login, name, password_hash, job_id, manager_id, is_admin, is_active, session_version, updated_at)
+         VALUES ('emp-side', 'side', 'Side', 'not-a-password', 'consultant', NULL, 0, 1, 0, 1)`,
+      )
+      .run();
+    try {
+      retireSideRoles();
+      errors.push("занятая должность снята");
+    } catch {
+      const kept = sqlite.prepare("SELECT COUNT(*) AS n FROM jobs WHERE id = 'consultant'").get() as { n: number };
+      if (kept.n !== 1) errors.push("отказ снятия удалил занятую должность");
     }
     console.log(
       `fill ok jobs=${first.jobs} competencies=${first.competencies} profiles=${first.profiles} transitions=${first.transitions} assignments=${first.assignments} repeat=0`,
