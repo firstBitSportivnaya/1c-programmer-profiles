@@ -25,8 +25,9 @@ GitHub issue, скриншот и «сделай» — вход в `/speckit-spe
 ### III. Domain Rules Stay Written
 
 Изменение правила предметной области обновляет `CONTEXT.md` или добавляет
-ADR в `docs/adr/` вместе с кодом. Заполненных профилей семь: intern, junior,
-programmer, senior, lead, architect, team-lead. Профиль стажёра остаётся
+ADR в `docs/adr/` вместе с кодом. Заполненных профилей двенадцать: intern, junior,
+programmer, senior, lead, architect, team-lead, se-intern, se-junior,
+se-engineer, se-senior, se-lead. Профиль стажёра остаётся
 в seed. Уровни компетенций не выводятся из шапки схем и не нумеруются
 по грейду. ИПР — документ `/idps`, задания — `/assignments`, не раздел
 карточки сотрудника.

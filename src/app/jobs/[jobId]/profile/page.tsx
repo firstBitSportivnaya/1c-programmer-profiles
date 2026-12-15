@@ -11,6 +11,7 @@ import {
   clusterSkillRows,
   getJob,
   groupedProfile,
+  listActiveIdpAssignmentsFor,
   listCompetencyLinks,
   unusedCompetencies,
   type CompetencyLink,
@@ -19,6 +20,14 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const SOLUTION_JOBS = new Set(["se-intern", "se-junior", "se-engineer", "se-senior", "se-lead"]);
+
+const VECTOR_GROUPS = [
+  { id: "group-engineering-1c", title: "Инженерия 1С" },
+  { id: "group-system-analysis", title: "Системный анализ" },
+  { id: "group-business-analysis", title: "Бизнес-анализ" },
+] as const;
 
 const LEVELS = [
   { value: "1", label: "1 · базовый" },
@@ -184,6 +193,54 @@ function Section({
   );
 }
 
+function VectorDirections({ rows }: { rows: ProfileSkillRow[] }) {
+  const ids = rows
+    .filter((row) => VECTOR_GROUPS.some((group) => group.id === row.competency.parentId))
+    .map((row) => row.competency.id);
+  const assignments = listActiveIdpAssignmentsFor(ids);
+  return (
+    <section className="panel panel-pad space-y-4">
+      <h2 className="section-title">Направления</h2>
+      {VECTOR_GROUPS.map((group) => {
+        const skills = rows.filter((row) => row.competency.parentId === group.id);
+        const bars = new Map(skills.map((row) => [row.competency.id, row.skill.level ?? 0]));
+        const tasks = assignments.filter((row) => {
+          const bar = bars.get(row.competencyId);
+          return bar != null && row.level != null && row.level <= bar;
+        });
+        return (
+          <div key={group.id} data-vector={group.title} className="space-y-2">
+            <h3 className="font-medium">{group.title}</h3>
+            {skills.map((row) => (
+              <p key={row.competency.id}>
+                <span className="skill-name">{row.competency.name}</span>
+                {row.skill.level != null ? (
+                  <span className="skill-level">
+                    {" "}
+                    Уровень {row.skill.level}: {levelLabel(row.skill.level)}
+                  </span>
+                ) : null}
+              </p>
+            ))}
+            {tasks.length === 0 ? (
+              <p className="muted">В каталоге нет заданий этого направления на текущую планку.</p>
+            ) : (
+              <ul className="space-y-2">
+                {tasks.map((task) => (
+                  <li key={task.id}>
+                    <p className="font-medium">{task.name}</p>
+                    <p>{task.verifyText}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 export default async function ProfilePage({ params }: { params: Promise<{ jobId: string }> }) {
   const { jobId } = await params;
   const job = getJob(jobId);
@@ -241,6 +298,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ jobId:
           links={links}
         />
       </ExpandAll>
+      {SOLUTION_JOBS.has(jobId) ? <VectorDirections rows={grouped.technical} /> : null}
       {admin ? <JobAdminPanel job={job} /> : null}
     </article>
   );

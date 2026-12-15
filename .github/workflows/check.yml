@@ -24,6 +24,8 @@ jobs:
         run: npm run check:schema
       - name: Индексы чтений
         run: npm run check:indexes
+      - name: Добавочный каталог
+        run: npm run check:fill-catalog
       - name: Lint
         run: npm run lint
       - name: Типы

@@ -16,6 +16,7 @@ const STEPS: Step[] = [
   { command: "npm", args: ["run", "check:seed"] },
   { command: "npm", args: ["run", "check:schema"] },
   { command: "npm", args: ["run", "check:indexes"] },
+  { command: "npm", args: ["run", "check:fill-catalog"] },
   { command: "npx", args: ["tsc", "--noEmit"] },
   { command: "npm", args: ["run", "lint"] },
   { command: "npm", args: ["run", "build"] },

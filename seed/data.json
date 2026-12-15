@@ -119,6 +119,46 @@
       "lane": "manager",
       "yearsRequired": null,
       "professionalStandard": null
+    },
+    {
+      "id": "se-intern",
+      "name": "Стажёр по разработке решений 1С",
+      "rankOrder": 10,
+      "lane": "executor",
+      "yearsRequired": 0,
+      "professionalStandard": "06.001"
+    },
+    {
+      "id": "se-junior",
+      "name": "Младший инженер решений 1С",
+      "rankOrder": 20,
+      "lane": "executor",
+      "yearsRequired": 1,
+      "professionalStandard": "06.001"
+    },
+    {
+      "id": "se-engineer",
+      "name": "Инженер решений 1С",
+      "rankOrder": 30,
+      "lane": "executor",
+      "yearsRequired": 2,
+      "professionalStandard": "06.001"
+    },
+    {
+      "id": "se-senior",
+      "name": "Старший инженер решений 1С",
+      "rankOrder": 40,
+      "lane": "executor",
+      "yearsRequired": 3,
+      "professionalStandard": "06.001"
+    },
+    {
+      "id": "se-lead",
+      "name": "Ведущий инженер решений 1С",
+      "rankOrder": 50,
+      "lane": "executor",
+      "yearsRequired": 4,
+      "professionalStandard": "06.001"
     }
   ],
   "transitions": [
@@ -216,6 +256,61 @@
       "fromJobId": "dept-head",
       "toJobId": "office-head",
       "kind": "linear"
+    },
+    {
+      "fromJobId": "intern",
+      "toJobId": "se-intern",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "junior",
+      "toJobId": "se-junior",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "programmer",
+      "toJobId": "se-engineer",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "senior",
+      "toJobId": "se-senior",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "lead",
+      "toJobId": "se-lead",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "se-intern",
+      "toJobId": "se-junior",
+      "kind": "linear"
+    },
+    {
+      "fromJobId": "se-junior",
+      "toJobId": "se-engineer",
+      "kind": "linear"
+    },
+    {
+      "fromJobId": "se-engineer",
+      "toJobId": "se-senior",
+      "kind": "linear"
+    },
+    {
+      "fromJobId": "se-senior",
+      "toJobId": "se-lead",
+      "kind": "linear"
+    },
+    {
+      "fromJobId": "se-lead",
+      "toJobId": "architect",
+      "kind": "level_change"
+    },
+    {
+      "fromJobId": "se-lead",
+      "toJobId": "team-lead",
+      "kind": "level_change"
     }
   ],
   "competencies": [
@@ -810,6 +905,62 @@
     {
       "id": "comp-upravlenie-konfiguraciyami-i-vypuskami-b-05-7",
       "name": "Управление конфигурациями и выпусками (B/05.7)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "group-engineering-1c",
+      "name": "Инженерия 1С",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "group-system-analysis",
+      "name": "Системный анализ",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "group-business-analysis",
+      "name": "Бизнес-анализ",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "comp-inzhenernaya-samostoyatelnost-1s",
+      "name": "Инженерная самостоятельность 1С",
+      "description": null,
+      "type": "professional",
+      "parentId": "group-engineering-1c"
+    },
+    {
+      "id": "comp-sistemnyi-analiz-resheniya",
+      "name": "Системный анализ решения",
+      "description": null,
+      "type": "professional",
+      "parentId": "group-system-analysis"
+    },
+    {
+      "id": "comp-biznes-analiz-resheniya",
+      "name": "Бизнес-анализ решения",
+      "description": null,
+      "type": "professional",
+      "parentId": "group-business-analysis"
+    },
+    {
+      "id": "comp-se-vyyasnenie-potrebnosti",
+      "name": "Выяснение потребности и согласование решения",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-realizaciya-i-priemka",
+      "name": "Реализация изменения и приёмка",
       "description": null,
       "type": "duty",
       "parentId": null
@@ -2372,6 +2523,271 @@
           "level": null,
           "criteria": "Управляет составом и версиями конфигураций и расширений, согласует выпуски и отвечает за возможность откатиться",
           "sortOrder": 39
+        }
+      ]
+    },
+    {
+      "jobId": "se-intern",
+      "skills": [
+        {
+          "competencyId": "comp-navyki-programmirovaniya-na-yazyke-1s",
+          "level": 1,
+          "criteria": "Пишет учебный фрагмент на языке 1С по образцу наставника: процедура, условие и обращение к данным.",
+          "sortOrder": 0
+        },
+        {
+          "competencyId": "comp-znanie-yazyka-zaprosov-1s",
+          "level": 1,
+          "criteria": "Собирает выборку по образцу и сверяет её с примером данных наставника.",
+          "sortOrder": 1
+        },
+        {
+          "competencyId": "comp-instrumenty-ii",
+          "level": 1,
+          "criteria": "Называет выбранный инструмент, говорит, какие данные в него нельзя отправлять, показывает проверку ответа и что из ответа принял или исправил.",
+          "sortOrder": 2
+        },
+        {
+          "competencyId": "comp-inzhenernaya-samostoyatelnost-1s",
+          "level": 1,
+          "criteria": "Выполняет часть задачи на код, запрос и проверку под руководством наставника и сдаёт её ему.",
+          "sortOrder": 3
+        },
+        {
+          "competencyId": "comp-sistemnyi-analiz-resheniya",
+          "level": 1,
+          "criteria": "По образцу описывает сценарий пользователя и собирает примеры данных.",
+          "sortOrder": 4
+        },
+        {
+          "competencyId": "comp-biznes-analiz-resheniya",
+          "level": 1,
+          "criteria": "Записывает, какую задачу пользователя закрывает пример, и не меняет бизнес-правило сам.",
+          "sortOrder": 5
+        },
+        {
+          "competencyId": "comp-se-vyyasnenie-potrebnosti",
+          "level": null,
+          "criteria": "По образцу описывает сценарий пользователя и собирает примеры данных для наставника.",
+          "sortOrder": 6
+        },
+        {
+          "competencyId": "comp-se-realizaciya-i-priemka",
+          "level": null,
+          "criteria": "Выполняет и проверяет часть задачи под руководством наставника.",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "jobId": "se-junior",
+      "skills": [
+        {
+          "competencyId": "comp-navyki-programmirovaniya-na-yazyke-1s",
+          "level": 1,
+          "criteria": "Дорабатывает локальный фрагмент по согласованному решению и показывает наставнику основной сценарий.",
+          "sortOrder": 0
+        },
+        {
+          "competencyId": "comp-znanie-yazyka-zaprosov-1s",
+          "level": 1,
+          "criteria": "Пишет запрос локальной задачи и проверяет основной набор и одно исключение.",
+          "sortOrder": 1
+        },
+        {
+          "competencyId": "comp-instrumenty-ii",
+          "level": 1,
+          "criteria": "Для локальной задачи называет инструмент и допустимые данные, сверяет ответ с образцом и записывает, что принял или исправил.",
+          "sortOrder": 2
+        },
+        {
+          "competencyId": "comp-inzhenernaya-samostoyatelnost-1s",
+          "level": 1,
+          "criteria": "Настраивает или дорабатывает решение и сам проверяет основной сценарий и одно исключение.",
+          "sortOrder": 3
+        },
+        {
+          "competencyId": "comp-sistemnyi-analiz-resheniya",
+          "level": 2,
+          "criteria": "Уточняет цель и исключения локальной задачи и согласует решение с наставником.",
+          "sortOrder": 4
+        },
+        {
+          "competencyId": "comp-biznes-analiz-resheniya",
+          "level": 1,
+          "criteria": "Называет, какое правило задачи менять нельзя без владельца процесса, и согласует это с наставником.",
+          "sortOrder": 5
+        },
+        {
+          "competencyId": "comp-se-vyyasnenie-potrebnosti",
+          "level": null,
+          "criteria": "Уточняет цель и исключения локальной задачи и согласует решение с наставником.",
+          "sortOrder": 6
+        },
+        {
+          "competencyId": "comp-se-realizaciya-i-priemka",
+          "level": null,
+          "criteria": "Настраивает или дорабатывает решение и проверяет основной сценарий и исключение.",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "jobId": "se-engineer",
+      "skills": [
+        {
+          "competencyId": "comp-navyki-programmirovaniya-na-yazyke-1s",
+          "level": 3,
+          "criteria": "Сам меняет код в пределах подсистемы и отвечает за результат после своей проверки.",
+          "sortOrder": 0
+        },
+        {
+          "competencyId": "comp-znanie-yazyka-zaprosov-1s",
+          "level": 2,
+          "criteria": "Пишет запрос типового изменения и сверяет его с согласованными критериями приёмки.",
+          "sortOrder": 1
+        },
+        {
+          "competencyId": "comp-instrumenty-ii",
+          "level": 2,
+          "criteria": "Для типового изменения выбирает инструмент, отделяет данные, которые нельзя отправлять, проверяет результат на сценарии и фиксирует, что принял или исправил.",
+          "sortOrder": 2
+        },
+        {
+          "competencyId": "comp-inzhenernaya-samostoyatelnost-1s",
+          "level": 2,
+          "criteria": "Реализует типовое изменение в подсистеме и проводит приёмку с заказчиком.",
+          "sortOrder": 3
+        },
+        {
+          "competencyId": "comp-sistemnyi-analiz-resheniya",
+          "level": 2,
+          "criteria": "Выясняет причину запроса, сравнивает подходящие варианты и согласует критерии.",
+          "sortOrder": 4
+        },
+        {
+          "competencyId": "comp-biznes-analiz-resheniya",
+          "level": 2,
+          "criteria": "Отделяет настройку типового механизма от смены бизнес-правила и отдаёт смену правила владельцу процесса.",
+          "sortOrder": 5
+        },
+        {
+          "competencyId": "comp-se-vyyasnenie-potrebnosti",
+          "level": null,
+          "criteria": "Выясняет причину запроса, сравнивает подходящие варианты и согласует критерии приёмки.",
+          "sortOrder": 6
+        },
+        {
+          "competencyId": "comp-se-realizaciya-i-priemka",
+          "level": null,
+          "criteria": "Реализует типовое изменение в пределах подсистемы и проводит приёмку с заказчиком.",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "jobId": "se-senior",
+      "skills": [
+        {
+          "competencyId": "comp-navyki-programmirovaniya-na-yazyke-1s",
+          "level": 3,
+          "criteria": "Проектирует изменение кода на стыке подсистем и разбирает чужой критический участок.",
+          "sortOrder": 0
+        },
+        {
+          "competencyId": "comp-znanie-yazyka-zaprosov-1s",
+          "level": 2,
+          "criteria": "Проверяет запросы на стыке подсистем: состав данных, соединение и исключение.",
+          "sortOrder": 1
+        },
+        {
+          "competencyId": "comp-instrumenty-ii",
+          "level": 2,
+          "criteria": "Для изменения на стыке подсистем выбирает инструмент, ограничивает данные, проверяет результат по фактам конфигурации и фиксирует, что принял или исправил.",
+          "sortOrder": 2
+        },
+        {
+          "competencyId": "comp-inzhenernaya-samostoyatelnost-1s",
+          "level": 2,
+          "criteria": "Проектирует изменение данных и смежных систем и организует сквозную проверку.",
+          "sortOrder": 3
+        },
+        {
+          "competencyId": "comp-sistemnyi-analiz-resheniya",
+          "level": 3,
+          "criteria": "Обследует процесс на стыке подсистем и сравнивает стоимость, риски и ожидаемый эффект.",
+          "sortOrder": 4
+        },
+        {
+          "competencyId": "comp-biznes-analiz-resheniya",
+          "level": 3,
+          "criteria": "Сравнивает эффект вариантов для процесса и фиксирует, какое правило утверждает владелец процесса.",
+          "sortOrder": 5
+        },
+        {
+          "competencyId": "comp-se-vyyasnenie-potrebnosti",
+          "level": null,
+          "criteria": "Обследует процесс на стыке подсистем и сравнивает стоимость, риски и ожидаемый эффект.",
+          "sortOrder": 6
+        },
+        {
+          "competencyId": "comp-se-realizaciya-i-priemka",
+          "level": null,
+          "criteria": "Проектирует изменения в данных и смежных системах и организует сквозную проверку.",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "jobId": "se-lead",
+      "skills": [
+        {
+          "competencyId": "comp-navyki-programmirovaniya-na-yazyke-1s",
+          "level": 3,
+          "criteria": "Принимает ключевое решение по коду для нескольких команд и показывает, какой участок оставил и почему.",
+          "sortOrder": 0
+        },
+        {
+          "competencyId": "comp-znanie-yazyka-zaprosov-1s",
+          "level": 3,
+          "criteria": "Разбирает запрос критического участка и фиксирует, что оставляет и что меняет.",
+          "sortOrder": 1
+        },
+        {
+          "competencyId": "comp-instrumenty-ii",
+          "level": 3,
+          "criteria": "Для решения нескольких команд выбирает инструмент, задаёт, какие данные допустимы, проверяет результат и фиксирует, что принято или исправлено.",
+          "sortOrder": 2
+        },
+        {
+          "competencyId": "comp-inzhenernaya-samostoyatelnost-1s",
+          "level": 3,
+          "criteria": "Принимает ключевое техническое решение и разбирает критический участок до выпуска.",
+          "sortOrder": 3
+        },
+        {
+          "competencyId": "comp-sistemnyi-analiz-resheniya",
+          "level": 3,
+          "criteria": "Согласует границы изменения для нескольких команд и способ оценки результата после запуска.",
+          "sortOrder": 4
+        },
+        {
+          "competencyId": "comp-biznes-analiz-resheniya",
+          "level": 3,
+          "criteria": "Согласует с владельцем процесса, как оценивать результат после запуска, и не подменяет его решение.",
+          "sortOrder": 5
+        },
+        {
+          "competencyId": "comp-se-vyyasnenie-potrebnosti",
+          "level": null,
+          "criteria": "Согласует границы и эффект изменения для нескольких команд.",
+          "sortOrder": 6
+        },
+        {
+          "competencyId": "comp-se-realizaciya-i-priemka",
+          "level": null,
+          "criteria": "Принимает ключевые технические решения, разбирает критические участки и согласует с владельцем процесса способ оценки результата после запуска.",
+          "sortOrder": 7
         }
       ]
     }

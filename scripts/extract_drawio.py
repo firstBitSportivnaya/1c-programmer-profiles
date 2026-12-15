@@ -260,6 +260,47 @@ PROFILE_LEVELS: dict[str, dict[str, int]] = {
         "comp-obuchaemost": 2,
         "comp-umenie-iskat-informaciyu-iz-tematicheskih-istochnikov": 2,
     },
+    # Ветка инженера решений: уровни подобраны вручную, в drawio схем нет.
+    "se-intern": {
+        "comp-navyki-programmirovaniya-na-yazyke-1s": 1,
+        "comp-znanie-yazyka-zaprosov-1s": 1,
+        "comp-instrumenty-ii": 1,
+        "comp-inzhenernaya-samostoyatelnost-1s": 1,
+        "comp-sistemnyi-analiz-resheniya": 1,
+        "comp-biznes-analiz-resheniya": 1,
+    },
+    "se-junior": {
+        "comp-navyki-programmirovaniya-na-yazyke-1s": 1,
+        "comp-znanie-yazyka-zaprosov-1s": 1,
+        "comp-instrumenty-ii": 1,
+        "comp-inzhenernaya-samostoyatelnost-1s": 1,
+        "comp-sistemnyi-analiz-resheniya": 2,
+        "comp-biznes-analiz-resheniya": 1,
+    },
+    "se-engineer": {
+        "comp-navyki-programmirovaniya-na-yazyke-1s": 3,
+        "comp-znanie-yazyka-zaprosov-1s": 2,
+        "comp-instrumenty-ii": 2,
+        "comp-inzhenernaya-samostoyatelnost-1s": 2,
+        "comp-sistemnyi-analiz-resheniya": 2,
+        "comp-biznes-analiz-resheniya": 2,
+    },
+    "se-senior": {
+        "comp-navyki-programmirovaniya-na-yazyke-1s": 3,
+        "comp-znanie-yazyka-zaprosov-1s": 2,
+        "comp-instrumenty-ii": 2,
+        "comp-inzhenernaya-samostoyatelnost-1s": 2,
+        "comp-sistemnyi-analiz-resheniya": 3,
+        "comp-biznes-analiz-resheniya": 3,
+    },
+    "se-lead": {
+        "comp-navyki-programmirovaniya-na-yazyke-1s": 3,
+        "comp-znanie-yazyka-zaprosov-1s": 3,
+        "comp-instrumenty-ii": 3,
+        "comp-inzhenernaya-samostoyatelnost-1s": 3,
+        "comp-sistemnyi-analiz-resheniya": 3,
+        "comp-biznes-analiz-resheniya": 3,
+    },
 }
 
 
@@ -488,6 +529,11 @@ def main() -> None:
         {"id": "pm", "name": "Руководитель проектов", "rankOrder": 67, "lane": "manager", "yearsRequired": None, "professionalStandard": None},
         {"id": "dept-head", "name": "Руководитель отдела", "rankOrder": 70, "lane": "manager", "yearsRequired": None, "professionalStandard": None},
         {"id": "office-head", "name": "Руководитель офиса", "rankOrder": 80, "lane": "manager", "yearsRequired": None, "professionalStandard": None},
+        {"id": "se-intern", "name": "Стажёр по разработке решений 1С", "rankOrder": 10, "lane": "executor", "yearsRequired": 0, "professionalStandard": "06.001"},
+        {"id": "se-junior", "name": "Младший инженер решений 1С", "rankOrder": 20, "lane": "executor", "yearsRequired": 1, "professionalStandard": "06.001"},
+        {"id": "se-engineer", "name": "Инженер решений 1С", "rankOrder": 30, "lane": "executor", "yearsRequired": 2, "professionalStandard": "06.001"},
+        {"id": "se-senior", "name": "Старший инженер решений 1С", "rankOrder": 40, "lane": "executor", "yearsRequired": 3, "professionalStandard": "06.001"},
+        {"id": "se-lead", "name": "Ведущий инженер решений 1С", "rankOrder": 50, "lane": "executor", "yearsRequired": 4, "professionalStandard": "06.001"},
     ]
     transitions = [
         {"fromJobId": "intern", "toJobId": "junior", "kind": "linear"},
@@ -509,6 +555,17 @@ def main() -> None:
         {"fromJobId": "team-lead", "toJobId": "dept-head", "kind": "linear"},
         {"fromJobId": "pm", "toJobId": "dept-head", "kind": "linear"},
         {"fromJobId": "dept-head", "toJobId": "office-head", "kind": "linear"},
+        {"fromJobId": "intern", "toJobId": "se-intern", "kind": "level_change"},
+        {"fromJobId": "junior", "toJobId": "se-junior", "kind": "level_change"},
+        {"fromJobId": "programmer", "toJobId": "se-engineer", "kind": "level_change"},
+        {"fromJobId": "senior", "toJobId": "se-senior", "kind": "level_change"},
+        {"fromJobId": "lead", "toJobId": "se-lead", "kind": "level_change"},
+        {"fromJobId": "se-intern", "toJobId": "se-junior", "kind": "linear"},
+        {"fromJobId": "se-junior", "toJobId": "se-engineer", "kind": "linear"},
+        {"fromJobId": "se-engineer", "toJobId": "se-senior", "kind": "linear"},
+        {"fromJobId": "se-senior", "toJobId": "se-lead", "kind": "linear"},
+        {"fromJobId": "se-lead", "toJobId": "architect", "kind": "level_change"},
+        {"fromJobId": "se-lead", "toJobId": "team-lead", "kind": "level_change"},
     ]
 
     groups = [

@@ -3,6 +3,7 @@ import path from "node:path";
 import { getDb, getSqlite, now } from "../src/db";
 import { migrate } from "../src/db/migrate";
 import { competencies, idpAssignmentOptions, idpAssignmentQuestions, idpAssignments, jobTransitions, jobs, profileSkills, profiles } from "../src/db/schema";
+import { SOLUTION_ASSIGNMENTS } from "./solution-assignments";
 
 type Seed = {
   jobs: {
@@ -111,6 +112,9 @@ async function main() {
         { id: "opt-seed-a", questionId: "q-seed-test", text: "В справочнике заданий", isCorrect: 1, sortOrder: 0 },
         { id: "opt-seed-b", questionId: "q-seed-test", text: "В строке ИПР", isCorrect: 0, sortOrder: 1 },
       ])
+      .run();
+    db.insert(idpAssignments)
+      .values(SOLUTION_ASSIGNMENTS.map((row) => ({ ...row, archived: 0, updatedAt: t })))
       .run();
     return true;
   }).deferred(null);

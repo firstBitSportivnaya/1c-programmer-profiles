@@ -30,8 +30,8 @@ const JOB_W = 210;
 const ROW_H = 66;
 const LANE_X: Record<Job["lane"], number> = {
   executor: 72,
-  manager: 668,
-  other: 1288,
+  manager: 948,
+  other: 1568,
 };
 
 const LAYOUT: Record<string, { x: number; y: number }> = {
@@ -45,11 +45,16 @@ const LAYOUT: Record<string, { x: number; y: number }> = {
   mentor: { x: 328, y: 594 },
   "functional-expert": { x: 328, y: 660 },
   architect: { x: 72, y: 808 },
-  "team-lead": { x: 668, y: 478 },
-  "tech-pm": { x: 668, y: 548 },
-  pm: { x: 668, y: 718 },
-  "dept-head": { x: 968, y: 478 },
-  "office-head": { x: 968, y: 548 },
+  "team-lead": { x: 948, y: 478 },
+  "tech-pm": { x: 948, y: 548 },
+  pm: { x: 948, y: 718 },
+  "dept-head": { x: 1248, y: 478 },
+  "office-head": { x: 1248, y: 548 },
+  "se-intern": { x: 668, y: 108 },
+  "se-junior": { x: 668, y: 178 },
+  "se-engineer": { x: 668, y: 318 },
+  "se-senior": { x: 668, y: 388 },
+  "se-lead": { x: 668, y: 568 },
 };
 
 const EDGE_HANDLES: Record<string, { source: string; target: string }> = {
@@ -170,7 +175,7 @@ export function CareerGraph({
         type: "lane",
         position: { x: 16, y: 8 },
         data: { label: "Исполнитель" },
-        style: { width: 580, height: laneH, pointerEvents: "none" },
+        style: { width: 870, height: laneH, pointerEvents: "none" },
         selectable: false,
         draggable: false,
         zIndex: 0,
@@ -178,7 +183,7 @@ export function CareerGraph({
       {
         id: "lane-manager",
         type: "lane",
-        position: { x: 616, y: 8 },
+        position: { x: 896, y: 8 },
         data: { label: "Руководитель" },
         style: { width: 620, height: laneH, pointerEvents: "none" },
         selectable: false,
@@ -190,7 +195,7 @@ export function CareerGraph({
       lanes.push({
         id: "lane-other",
         type: "lane",
-        position: { x: 1256, y: 8 },
+        position: { x: 1536, y: 8 },
         data: { label: "Другое" },
         style: { width: 300, height: laneH, pointerEvents: "none" },
         selectable: false,
@@ -203,9 +208,9 @@ export function CareerGraph({
       { id: "c-middle", type: "cluster", position: { x: 40, y: 268 }, data: { label: "Middle", tone: "middle" }, style: { width: 274, height: 196, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
       { id: "c-senior", type: "cluster", position: { x: 40, y: 480 }, data: { label: "Senior", tone: "senior" }, style: { width: 530, height: 256, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
       { id: "c-architect", type: "cluster", position: { x: 40, y: 752 }, data: { label: "Architect", tone: "architect" }, style: { width: 274, height: 140, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
-      { id: "c-team-lead", type: "cluster", position: { x: 640, y: 424 }, data: { label: "Team lead", tone: "lead" }, style: { width: 268, height: 200, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
-      { id: "c-pm", type: "cluster", position: { x: 640, y: 660 }, data: { label: "Project manager", tone: "pm" }, style: { width: 268, height: 140, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
-      { id: "c-head", type: "cluster", position: { x: 940, y: 424 }, data: { label: "Head", tone: "head" }, style: { width: 268, height: 200, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
+      { id: "c-team-lead", type: "cluster", position: { x: 920, y: 424 }, data: { label: "Team lead", tone: "lead" }, style: { width: 268, height: 200, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
+      { id: "c-pm", type: "cluster", position: { x: 920, y: 660 }, data: { label: "Project manager", tone: "pm" }, style: { width: 268, height: 140, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
+      { id: "c-head", type: "cluster", position: { x: 1220, y: 424 }, data: { label: "Head", tone: "head" }, style: { width: 268, height: 200, pointerEvents: "none" }, selectable: false, draggable: false, zIndex: 1 },
     ];
     const jobNodes: Node[] = jobs.map((job) => ({
       id: job.id,
