@@ -8,8 +8,10 @@
  */
 import { getDb, getSqlite, now } from "../src/db";
 import { migrate } from "../src/db/migrate";
+import fs from "node:fs";
 import path from "node:path";
 import {
+  competencies,
   competencyLinks,
   employeeAchievements,
   employeeCompetencyConfirmations,
@@ -24,6 +26,10 @@ import {
   idpItems,
   idpPool,
   idps,
+  jobTransitions,
+  jobs,
+  profileSkills,
+  profiles,
 } from "../src/db/schema";
 import { hashPassword } from "../src/lib/password";
 
@@ -62,6 +68,97 @@ function assertSafeDbPath() {
   }
 }
 
+type CatalogSeed = {
+  jobs: {
+    id: string;
+    name: string;
+    rankOrder: number;
+    lane: "executor" | "manager" | "other";
+    yearsRequired: number | null;
+    professionalStandard: string | null;
+  }[];
+  transitions: { fromJobId: string; toJobId: string; kind: "linear" | "level_change" }[];
+  competencies: {
+    id: string;
+    name: string;
+    description: string | null;
+    type: "professional" | "universal" | "duty";
+    parentId: string | null;
+  }[];
+  profiles: {
+    jobId: string;
+    skills: { competencyId: string; level: number | null; criteria: string | null; sortOrder: number }[];
+  }[];
+};
+
+/**
+ * Добавляет из seed должности, компетенции, профили, строки и переходы, которых ещё нет.
+ * Уже существующие строки не переписывает: люди, планы и старые профили остаются.
+ */
+export function ensureMissingCatalog(stamp: number) {
+  const data = JSON.parse(fs.readFileSync(path.join("seed", "data.json"), "utf8")) as CatalogSeed;
+  const db = getDb();
+  const added = { jobs: 0, competencies: 0, profiles: 0, transitions: 0 };
+  const presentJobs = new Set(db.select({ id: jobs.id }).from(jobs).all().map((row) => row.id));
+  for (const job of data.jobs) {
+    if (presentJobs.has(job.id)) continue;
+    db.insert(jobs).values({ ...job, updatedAt: stamp }).run();
+    presentJobs.add(job.id);
+    added.jobs += 1;
+  }
+  const presentCompetencies = new Set(db.select({ id: competencies.id }).from(competencies).all().map((row) => row.id));
+  const ordered = [
+    ...data.competencies.filter((row) => !row.parentId),
+    ...data.competencies.filter((row) => row.parentId),
+  ];
+  for (const row of ordered) {
+    if (presentCompetencies.has(row.id)) continue;
+    db.insert(competencies)
+      .values({
+        id: row.id,
+        name: row.name,
+        description: row.description,
+        type: row.type,
+        parentId: row.parentId,
+        updatedAt: stamp,
+      })
+      .run();
+    presentCompetencies.add(row.id);
+    added.competencies += 1;
+  }
+  const presentProfiles = new Set(db.select({ jobId: profiles.jobId }).from(profiles).all().map((row) => row.jobId));
+  for (const profile of data.profiles) {
+    if (presentProfiles.has(profile.jobId) || !presentJobs.has(profile.jobId)) continue;
+    const profileId = `profile-${profile.jobId}`;
+    db.insert(profiles).values({ id: profileId, jobId: profile.jobId, updatedAt: stamp }).run();
+    for (const skill of profile.skills) {
+      if (!presentCompetencies.has(skill.competencyId)) continue;
+      db.insert(profileSkills)
+        .values({
+          profileId,
+          competencyId: skill.competencyId,
+          level: skill.level,
+          criteria: skill.criteria,
+          sortOrder: skill.sortOrder,
+          updatedAt: stamp,
+        })
+        .run();
+    }
+    presentProfiles.add(profile.jobId);
+    added.profiles += 1;
+  }
+  const transitionExists = getSqlite().prepare(
+    "SELECT 1 AS ok FROM job_transitions WHERE from_job_id = ? AND to_job_id = ?",
+  );
+  for (const transition of data.transitions) {
+    if (transitionExists.get(transition.fromJobId, transition.toJobId)) continue;
+    if (!presentJobs.has(transition.fromJobId) || !presentJobs.has(transition.toJobId)) continue;
+    db.insert(jobTransitions).values(transition).run();
+    added.transitions += 1;
+  }
+  return added;
+}
+
 function main() {
   assertSafeDbPath();
   // migrate() создаёт таблицу предложений. На базе для обновления она остаётся пустой.
@@ -71,8 +168,14 @@ function main() {
   const password = hashPassword("upgrade-base-password");
   const skills = targetSkills("programmer", 3);
 
+  const catalog = { jobs: 0, competencies: 0, profiles: 0, transitions: 0 };
   getSqlite()
     .transaction(() => {
+      const added = ensureMissingCatalog(t);
+      catalog.jobs = added.jobs;
+      catalog.competencies = added.competencies;
+      catalog.profiles = added.profiles;
+      catalog.transitions = added.transitions;
       db.insert(employees)
         .values([
           { id: "emp-admin", login: "admin", name: "Админ", passwordHash: password, jobId: "team-lead", managerId: null, isAdmin: 1, isActive: 1, sessionVersion: 0, updatedAt: t },
@@ -228,6 +331,11 @@ function main() {
   console.log(
     "upgrade base: employees=4 idps=2 idp_assignments=3 idp_pool=3 idp_items=3 employee_competency_marks=2 competency_links=2 idp_assignment_questions=1 idp_item_questions=1 idp_item_attempts=1 achievements=30 employee_achievements=2 employee_competency_confirmations=2 suggestions=0",
   );
+  console.log(
+    `catalog added jobs=${catalog.jobs} competencies=${catalog.competencies} profiles=${catalog.profiles} transitions=${catalog.transitions}`,
+  );
 }
 
-main();
+if (process.argv[1]?.includes("upgrade-base")) {
+  main();
+}

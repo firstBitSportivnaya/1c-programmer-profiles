@@ -112,6 +112,40 @@ async function main() {
         { id: "opt-seed-b", questionId: "q-seed-test", text: "В строке ИПР", isCorrect: 0, sortOrder: 1 },
       ])
       .run();
+    db.insert(idpAssignments)
+      .values([
+        {
+          id: "asg-se-engineering",
+          competencyId: "comp-inzhenernaya-samostoyatelnost-1s",
+          name: "Доработка с проверкой сценария",
+          learnText: "Как провести изменение на коде, запросе и проверке в пределах задачи.",
+          verifyText: "Есть код или настройка, запрос и проверка основного сценария и исключения.",
+          level: 1,
+          archived: 0,
+          updatedAt: t,
+        },
+        {
+          id: "asg-se-systems",
+          competencyId: "comp-sistemnyi-analiz-resheniya",
+          name: "Описание сценария и данных",
+          learnText: "Как описать сценарий пользователя и собрать примеры данных.",
+          verifyText: "Описан сценарий пользователя, приведены примеры данных и названо исключение.",
+          level: 1,
+          archived: 0,
+          updatedAt: t,
+        },
+        {
+          id: "asg-se-business",
+          competencyId: "comp-biznes-analiz-resheniya",
+          name: "Согласование правила с владельцем процесса",
+          learnText: "Как отделить настройку от смены бизнес-правила.",
+          verifyText: "Владелец процесса подтвердил правило или записан его отказ.",
+          level: 1,
+          archived: 0,
+          updatedAt: t,
+        },
+      ])
+      .run();
     return true;
   }).deferred(null);
 

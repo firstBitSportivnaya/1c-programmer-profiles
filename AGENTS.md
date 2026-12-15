@@ -15,7 +15,7 @@
 ## Неизменные правила
 
 - Код, тесты, seed, ADR и правила не менять, пока для фичи нет `spec.md`, `plan.md` и `tasks.md`. Issue, скриншот и «сделай» без этой тройки — вход в `/speckit-specify`, не разрешение на правку. Ответ на ревью уже открытого pull request идёт к той же спеке и только по запросу.
-- Профиль стажёра остаётся в seed. Заполненных профилей семь: intern, junior, programmer, senior, lead, architect, team-lead.
+- Профиль стажёра остаётся в seed. Заполненных профилей двенадцать: intern, junior, programmer, senior, lead, architect, team-lead, se-intern, se-junior, se-engineer, se-senior, se-lead.
 - Уровни компетенций не выводить из шапки схем и не нумеровать по грейду.
 - ИПР — отдельный документ `/idps`, задания — `/assignments`. Не раздел карточки сотрудника.
 - Внутренние ссылки — `<a href>`, не `next/link`. Вход и выход — POST `/api/session`.

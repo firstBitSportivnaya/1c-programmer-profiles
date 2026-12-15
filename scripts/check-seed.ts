@@ -28,7 +28,20 @@ type Skill = { competencyId: string; level: number | null; criteria: string | nu
 type Profile = { jobId: string; skills: Skill[] };
 type Seed = { jobs: Job[]; transitions: Transition[]; competencies: Competency[]; profiles: Profile[] };
 
-const FILLED_PROFILES = ["intern", "junior", "programmer", "senior", "lead", "architect", "team-lead"];
+const FILLED_PROFILES = [
+  "intern",
+  "junior",
+  "programmer",
+  "senior",
+  "lead",
+  "architect",
+  "team-lead",
+  "se-intern",
+  "se-junior",
+  "se-engineer",
+  "se-senior",
+  "se-lead",
+];
 const LANES = new Set(["executor", "manager", "other"]);
 const KINDS = new Set(["linear", "level_change"]);
 const TYPES = new Set(["professional", "universal", "duty"]);
