@@ -7,6 +7,8 @@ description: Пишет GitHub issue этого репозитория по ша
 
 Инструмент — MCP `user-GitKraken`, `issues_create` и `issues_get_detail`. Перед первым вызовом — `GetDynamicTools`. `gh` и curl к GitHub не вызывать. Организация `firstBitSportivnaya`, репозиторий `1c-programmer-profiles`, provider `github`.
 
+Созданный issue не разрешает менять код. Реализация начинается со `/speckit-specify` по `AGENTS.md`.
+
 ## Тело
 
 Как у формы `.github/ISSUE_TEMPLATE/change.yml`:

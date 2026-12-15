@@ -1,11 +1,13 @@
 ---
 name: issue-flow
-description: Ведёт доработку этого репозитория по GitHub issue — ветка от main, код, e2e-тесты, проверки, коммит, push и pull request, затем стоп. Use when the user gives an issue number or link, says «сделай issue», «возьми issue», «проверь реализацию issue» или просит разобрать замечания к pull request.
+description: Ведёт доработку этого репозитория по spec-kit. GitHub issue, если он есть, — вход в /speckit-specify, не разрешение на код. Use when the user gives an issue number or link, says «сделай issue», «возьми issue», asks to implement a feature, or просит разобрать замечания к pull request.
 ---
 
-# Доработка по issue
+# Доработка по spec-kit
 
-Порядок действий — `AGENTS.md` в корне, процесс и проверки — `docs/workflow.md`. Этот skill только добавляет то, что относится к Cursor.
+Порядок действий — `AGENTS.md` в корне, норма — `.specify/memory/constitution.md`, процесс и проверки — `docs/workflow.md`. Этот skill только добавляет то, что относится к Cursor.
+
+Код, тесты, seed, ADR и правила не менять, пока нет `specs/<ветка>/spec.md`, `plan.md` и `tasks.md`. «Сделай issue N» — прочитать issue и провести текст через `/speckit-specify`, затем plan, tasks и analyze. Ветка — та, которую создал spec-kit, от свежего `origin/main`.
 
 ## GitHub в Cursor
 
@@ -22,7 +24,7 @@ description: Ведёт доработку этого репозитория п�
 
 ## Карта приёмки
 
-Перед кодом выписать по каждому критерию: формулировка, файл теста в `e2e/` или «проверено вручную», негативный случай. Эту же карту перенести в таблицу pull request.
+Перед кодом выписать по каждому критерию спецификации: формулировка, файл теста в `e2e/` или «проверено вручную», негативный случай. Эту же карту перенести в таблицу pull request.
 
 ## Тело pull request
 
@@ -45,7 +47,7 @@ description: Ведёт доработку этого репозитория п�
 
 ## Субагенты
 
-`spec-check` и `pr-review` сами MCP и shell не вызывают. Основной агент передаёт `spec-check` текст issue, а `pr-review` — текст issue, вывод `git diff origin/main...HEAD` и выдержки из `CONTEXT.md`, `docs/adr/` и `.cursor/rules/learned-cases.mdc`, которые относятся к этому diff.
+`spec-check` и `pr-review` сами MCP и shell не вызывают. Основной агент передаёт `spec-check` текст `spec.md`, а `pr-review` — текст спецификации, вывод `git diff origin/main...HEAD` и выдержки из `CONTEXT.md`, `docs/adr/` и `.cursor/rules/learned-cases.mdc`, которые относятся к этому diff.
 
 ## После pull request
 
@@ -63,4 +65,4 @@ description: Ведёт доработку этого репозитория п�
 
 ## Проверка чужой реализации
 
-Если просят проверить готовый pull request или ветку: прочитать issue и diff (`git fetch`, `git diff origin/main...<ветка>`). Сопоставить каждый критерий приёмки с тестом в `e2e/`, прогнать проверки из шага 5 `AGENTS.md` без правок кода. Отчёт — по критериям: покрыт тестом и проходит / не покрыт / падает, с выводом команды.
+Если просят проверить готовый pull request или ветку: прочитать `specs/<ветка>/` и diff (`git fetch`, `git diff origin/main...<ветка>`). Сопоставить каждый критерий приёмки с тестом в `e2e/`, прогнать проверки из шага 5 `AGENTS.md` без правок кода. Отчёт — по критериям: покрыт тестом и проходит / не покрыт / падает, с выводом команды.

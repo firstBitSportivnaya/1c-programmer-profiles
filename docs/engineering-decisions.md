@@ -68,4 +68,4 @@
 
 Разовые скрипты сверки живут в `tmp/` (gitignore) и после применения удаляются.
 
-Доработка по issue идёт по `AGENTS.md` и `docs/workflow.md`: агент сам коммитит в ветку issue и открывает pull request, `main` защищена. Вне issue коммитить только по явной просьбе. В git не класть секреты, `.env.local`, sqlite и `tmp/`.
+Доработка идёт по spec-kit: `.specify/memory/constitution.md`, `AGENTS.md` и `docs/workflow.md`. Агент сам коммитит в ветку фичи и открывает pull request, `main` защищена. В git не класть секреты, `.env.local`, sqlite и `tmp/`.
