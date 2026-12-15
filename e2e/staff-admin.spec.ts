@@ -130,7 +130,7 @@ test("поиск сотрудника по имени и должности не
   await addPerson(manager.login, manager.name, manager.password, "junior");
   await addPerson(`e2e.report.${stamp}`, report, "e2e-report-password", "junior", manager.name);
   await addPerson(`e2e.leadname.${stamp}`, lead, "e2e-leadname-password", "junior");
-  await addPerson(`e2e.byjob.${stamp}`, byJob, "e2e-byjob-password", "mentor");
+  await addPerson(`e2e.byjob.${stamp}`, byJob, "e2e-byjob-password", "tech-pm");
   await addPerson(`e2e.out.${stamp}`, outsider, "e2e-out-password", "programmer");
 
   const search = page.getByRole("textbox", { name: "Поиск" });
@@ -148,7 +148,7 @@ test("поиск сотрудника по имени и должности не
   await expect(page.getByRole("textbox", { name: "Поиск" })).toHaveValue("лид");
   await expect(page.getByRole("link", { name: lead, exact: true })).toBeVisible();
 
-  await search.fill("наставник");
+  await search.fill("техническ");
   await expect(page.getByRole("link", { name: byJob, exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: lead, exact: true })).toHaveCount(0);
 

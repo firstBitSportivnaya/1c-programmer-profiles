@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getSqlite, now, resetDbConnection } from "../src/db";
 import { migrate } from "../src/db/migrate";
-import { ensureMissingCatalog } from "./upgrade-base";
+import { ensureMissingCatalog, retireSideRoles } from "./upgrade-base";
 
 function main() {
   const file = process.argv[2];
@@ -26,10 +26,14 @@ function main() {
   resetDbConnection();
   migrate();
   const added = getSqlite()
-    .transaction(() => ensureMissingCatalog(now()))
-    .immediate(null) as ReturnType<typeof ensureMissingCatalog>;
+    .transaction(() => {
+      const inserted = ensureMissingCatalog(now());
+      const retired = retireSideRoles();
+      return { inserted, retired };
+    })
+    .immediate(null) as { inserted: ReturnType<typeof ensureMissingCatalog>; retired: string[] };
   console.log(
-    `catalog added jobs=${added.jobs} competencies=${added.competencies} profiles=${added.profiles} transitions=${added.transitions} assignments=${added.assignments}`,
+    `catalog added jobs=${added.inserted.jobs} competencies=${added.inserted.competencies} profiles=${added.inserted.profiles} transitions=${added.inserted.transitions} assignments=${added.inserted.assignments} retired=${added.retired.join(",") || "0"}`,
   );
   resetDbConnection();
 }

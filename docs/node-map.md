@@ -13,10 +13,6 @@
 | programmer | Программист | 30 | executor | yes | |
 | senior | Старший программист | 40 | executor | yes | |
 | lead | Ведущий программист | 50 | executor | yes | |
-| consultant | Программист-консультант | 45 | executor | no | примечание \*\* = аналитик / ведущий аналитик |
-| mentor | Наставник | 55 | executor | no | |
-| devops | DevOps инженер | 55 | executor | no | |
-| functional-expert | Функциональный эксперт | 55 | executor | no | |
 | architect | Системный архитектор | 60 | other | yes | профстандарт 06.003; колонка Исполнитель / ARCHITECT |
 | team-lead | Руководитель команды разработки | 65 | manager | yes | профстандарт 06.017 |
 | tech-pm | Технический руководитель проектов | 66 | other | no | ветка «другое» |
@@ -33,12 +29,7 @@
 | intern | junior | linear |
 | junior | programmer | linear |
 | programmer | senior | linear |
-| programmer | consultant | linear |
 | senior | lead | linear |
-| senior | consultant | linear |
-| lead | devops | linear |
-| lead | mentor | linear |
-| lead | functional-expert | linear |
 | lead | architect | level_change |
 
 Рёбра к пустым контейнерам менеджерской колонки (team-lead / PM / HEAD) на исходной схеме были без подписи на самом ребре. В seed они добавлены по геометрии контейнеров:
@@ -47,7 +38,6 @@
 | --- | --- | --- |
 | lead | team-lead | level_change |
 | lead | tech-pm | level_change |
-| consultant | team-lead | level_change |
 | architect | team-lead | level_change |
 | team-lead | pm | linear |
 | tech-pm | pm | linear |

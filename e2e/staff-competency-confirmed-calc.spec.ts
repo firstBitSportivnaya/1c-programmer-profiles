@@ -345,7 +345,7 @@ test("критерий 1: ручное подтверждение без пла�
 test("критерий 1 (без профиля): подтверждение само открывает дерево и раздел «Вне профиля»", async ({
   page,
 }, testInfo) => {
-  await createStaff(page, F, "consultant");
+  await createStaff(page, F, "tech-pm");
   const employee = employeeId(testInfo, F.login);
   expect(employee, "id сотрудника F найден").not.toBe("");
 
@@ -353,7 +353,7 @@ test("критерий 1 (без профиля): подтверждение с�
 
   await login(page, F);
   await page.goto("/me/skills");
-  // У должности consultant профиля нет, пометок тоже: холст держит одно подтверждение.
+  // У должности tech-pm профиля нет, пометок тоже: холст держит одно подтверждение.
   await expect(page.getByTestId("skill-tree-no-profile"), "пустого состояния нет").toHaveCount(0);
   await expect(page.getByTestId("skill-outside"), "подтверждённый навык в разделе «Вне профиля»").toBeVisible();
   await expect(skillNode(page, PROGRAMMING), "узел навыка на холсте").toBeVisible();

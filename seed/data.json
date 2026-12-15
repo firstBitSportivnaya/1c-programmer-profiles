@@ -33,44 +33,12 @@
       "professionalStandard": "06.001"
     },
     {
-      "id": "consultant",
-      "name": "Программист-консультант",
-      "rankOrder": 45,
-      "lane": "executor",
-      "yearsRequired": null,
-      "professionalStandard": null
-    },
-    {
       "id": "lead",
       "name": "Ведущий программист",
       "rankOrder": 50,
       "lane": "executor",
       "yearsRequired": 4,
       "professionalStandard": "06.001"
-    },
-    {
-      "id": "mentor",
-      "name": "Наставник",
-      "rankOrder": 55,
-      "lane": "executor",
-      "yearsRequired": null,
-      "professionalStandard": null
-    },
-    {
-      "id": "devops",
-      "name": "DevOps инженер",
-      "rankOrder": 55,
-      "lane": "executor",
-      "yearsRequired": null,
-      "professionalStandard": null
-    },
-    {
-      "id": "functional-expert",
-      "name": "Функциональный эксперт",
-      "rankOrder": 55,
-      "lane": "executor",
-      "yearsRequired": null,
-      "professionalStandard": null
     },
     {
       "id": "architect",
@@ -178,33 +146,8 @@
       "kind": "linear"
     },
     {
-      "fromJobId": "programmer",
-      "toJobId": "consultant",
-      "kind": "linear"
-    },
-    {
       "fromJobId": "senior",
       "toJobId": "lead",
-      "kind": "linear"
-    },
-    {
-      "fromJobId": "senior",
-      "toJobId": "consultant",
-      "kind": "linear"
-    },
-    {
-      "fromJobId": "lead",
-      "toJobId": "devops",
-      "kind": "linear"
-    },
-    {
-      "fromJobId": "lead",
-      "toJobId": "mentor",
-      "kind": "linear"
-    },
-    {
-      "fromJobId": "lead",
-      "toJobId": "functional-expert",
       "kind": "linear"
     },
     {
@@ -220,11 +163,6 @@
     {
       "fromJobId": "lead",
       "toJobId": "tech-pm",
-      "kind": "level_change"
-    },
-    {
-      "fromJobId": "consultant",
-      "toJobId": "team-lead",
       "kind": "level_change"
     },
     {

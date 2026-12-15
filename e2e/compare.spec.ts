@@ -65,7 +65,7 @@ test("строки без изменений остаются в своих гр
 });
 
 test("должность без профиля не сравнивается", async ({ page }) => {
-  await page.goto("/compare?a=consultant&b=junior");
+  await page.goto("/compare?a=tech-pm&b=junior");
   await expect(page.getByText("Сравнивать можно только должности с заполненным профилем.")).toBeVisible();
   await expect(page.locator("table.compare-table")).toHaveCount(0);
 });
