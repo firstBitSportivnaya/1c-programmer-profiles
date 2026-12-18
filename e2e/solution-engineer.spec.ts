@@ -9,6 +9,22 @@ const PROFILED = [
   ["se-lead", "Ведущий инженер решений 1С"],
 ] as const;
 
+const FACTS_DUTY = "Систематизация фактов, требований и открытых вопросов (B/01.5)";
+const DUTIES_BY_FIRST_JOB = {
+  "se-intern": [
+    "Написание программного кода на языке 1С по техническому заданию (A/02.3)",
+    "Сбор исходных данных обследования (A/01.4)",
+  ],
+  "se-junior": ["Постановка задачи на элемент поставки (A/06.4)"],
+  "se-engineer": [
+    "Проверка работоспособности доработок конфигурации (B/03.4)",
+    FACTS_DUTY,
+    "Сбор информации о бизнес-проблеме (C/001.5)",
+  ],
+  "se-senior": ["Управление изменениями требований и проектных решений (B/06.5)"],
+  "se-lead": ["Формирование возможных решений (D/01.6)"],
+};
+
 const VECTORS = ["Инженерия 1С", "Системный анализ", "Бизнес-анализ"] as const;
 
 const ASSIGNMENTS = [
@@ -59,11 +75,16 @@ test("горизонтальный переход и шаги ветки вед�
 });
 
 test("карточка новой должности показывает ожидание, три направления и задания", async ({ page }) => {
+  const expectedDuties = new Set<string>();
   for (const [id, name] of PROFILED) {
     await page.goto(`/jobs/${id}/profile`);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
-    await expect(page.getByText("Написание программного кода на языке 1С по техническому заданию (A/02.3)")).toBeVisible();
-    await expect(page.getByText("Сбор исходных данных обследования (A/01.4)")).toBeVisible();
+    for (const duty of DUTIES_BY_FIRST_JOB[id]) expectedDuties.add(duty);
+    for (const duty of Object.values(DUTIES_BY_FIRST_JOB).flat()) {
+      const row = page.getByText(duty);
+      if (expectedDuties.has(duty)) await expect(row).toBeVisible();
+      else await expect(row).toHaveCount(0);
+    }
     const technical = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "Технические навыки" }) });
     await technical.getByText("DevOps", { exact: true }).click();
     await technical.getByText("Инструменты ИИ", { exact: true }).click();
@@ -135,13 +156,13 @@ test.describe("план и назначение", () => {
     await expect(gap.locator("option", { hasText: "Инженерная самостоятельность 1С" })).toHaveCount(1);
     await expect(gap.locator("option", { hasText: "Навыки программирования на языке 1С" })).toHaveCount(1);
     await expect(gap.locator("option", { hasText: "Инструменты ИИ" })).toHaveCount(0);
-    await expect(gap.locator("option", { hasText: "Выяснение потребности" })).toHaveCount(0);
     await expect(
       page.locator("optgroup[label='Предыдущие должности'] option", { hasText: "Инструменты ИИ" }),
     ).toHaveCount(1);
 
     const add = page.locator("form", { has: page.getByRole("heading", { name: "Добавить задание" }) });
     const competency = add.getByLabel(/^Компетенция/);
+    await expect(competency.locator("option", { hasText: FACTS_DUTY })).toHaveCount(0);
     const engineering = await competency
       .locator("option", { hasText: "Инженерная самостоятельность 1С" })
       .getAttribute("value");
