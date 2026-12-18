@@ -9,20 +9,20 @@ import os from "node:os";
 import path from "node:path";
 import { getSqlite, now, resetDbConnection } from "../src/db";
 import { removeDatabase } from "./lib/sqlite-tools";
+import { SOLUTION_ASSIGNMENTS } from "./solution-assignments";
 import { ensureMissingCatalog, retireSideRoles } from "./upgrade-base";
 
-const NEW_JOBS = ["se-intern", "se-junior", "se-engineer", "se-senior", "se-lead"];
+const PROFILE_SIZES = { "se-intern": 23, "se-junior": 33, "se-engineer": 52, "se-senior": 59, "se-lead": 66 };
+const NEW_JOBS = Object.keys(PROFILE_SIZES);
 const NEW_COMPETENCIES = [
   "comp-inzhenernaya-samostoyatelnost-1s",
   "comp-sistemnyi-analiz-resheniya",
   "comp-biznes-analiz-resheniya",
-  "comp-se-vyyasnenie-potrebnosti",
-  "comp-se-realizaciya-i-priemka",
   "group-engineering-1c",
   "group-system-analysis",
   "group-business-analysis",
 ];
-const NEW_ASSIGNMENTS = ["asg-se-engineering", "asg-se-systems", "asg-se-business"];
+const NEW_ASSIGNMENTS = SOLUTION_ASSIGNMENTS.map((row) => row.id);
 
 function placeholders(ids: string[]) {
   return ids.map(() => "?").join(", ");
@@ -54,17 +54,22 @@ function fingerprint() {
 function stripNewCatalog() {
   const sqlite = getSqlite();
   const jobs = placeholders(NEW_JOBS);
-  const competencies = placeholders(NEW_COMPETENCIES);
+  // Общие с программистами обязанности уже были до появления ветки.
+  const branchSkills = sqlite
+    .prepare("SELECT id FROM competencies WHERE id GLOB 'comp-se-*'")
+    .all() as { id: string }[];
+  const ids = [...NEW_COMPETENCIES, ...branchSkills.map((row) => row.id)];
+  const competencies = placeholders(ids);
   const assignments = placeholders(NEW_ASSIGNMENTS);
   sqlite
     .prepare(`DELETE FROM idp_assignments WHERE id IN (${assignments})`)
     .run(...NEW_ASSIGNMENTS);
   sqlite
     .prepare(`DELETE FROM competency_links WHERE competency_id IN (${competencies})`)
-    .run(...NEW_COMPETENCIES);
+    .run(...ids);
   sqlite
     .prepare(`DELETE FROM profile_skills WHERE competency_id IN (${competencies})`)
-    .run(...NEW_COMPETENCIES);
+    .run(...ids);
   sqlite
     .prepare(
       `DELETE FROM profile_skills WHERE profile_id IN (SELECT id FROM profiles WHERE job_id IN (${jobs}))`,
@@ -78,10 +83,10 @@ function stripNewCatalog() {
     .run(...NEW_JOBS, ...NEW_JOBS);
   sqlite
     .prepare(`DELETE FROM competencies WHERE id IN (${competencies}) AND parent_id IS NOT NULL`)
-    .run(...NEW_COMPETENCIES);
+    .run(...ids);
   sqlite
     .prepare(`DELETE FROM competencies WHERE id IN (${competencies})`)
-    .run(...NEW_COMPETENCIES);
+    .run(...ids);
   sqlite.prepare(`DELETE FROM jobs WHERE id IN (${jobs})`).run(...NEW_JOBS);
 }
 
@@ -116,9 +121,16 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 8, profiles: 5, transitions: 11, assignments: 3 };
+    const expected = { jobs: 5, competencies: 45, profiles: 5, transitions: 11, assignments: 14 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
+    }
+    const profileSize = sqlite.prepare(
+      `SELECT COUNT(*) AS n FROM profile_skills s JOIN profiles p ON p.id = s.profile_id WHERE p.job_id = ?`,
+    );
+    for (const [jobId, size] of Object.entries(PROFILE_SIZES)) {
+      const row = profileSize.get(jobId) as { n: number };
+      if (row.n !== size) errors.push(`профиль ${jobId}: ${row.n} строк, ожидалось ${size}`);
     }
     const second = ensureMissingCatalog(now());
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
