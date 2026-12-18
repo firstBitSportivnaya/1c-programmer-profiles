@@ -8,3 +8,6 @@
 | 4 | Полный прогон | composer | npm run verify |
 | 5 | Ревью изменений | composer | git diff |
 | 6 | Итог и публикация | родитель | CI и состояние PR |
+| 7 | Критерии и матрица US4 | родитель | check:seed |
+| 8 | Инженерные критерии и браузерные тесты US4 | composer | Playwright |
+| 9 | Повторные проверка и ревью | composer | verify, diff |

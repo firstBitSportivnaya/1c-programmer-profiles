@@ -95,6 +95,14 @@ test("карточка новой должности показывает ожи
       const vector = page.locator("[data-vector]", { hasText: title });
       await expect(vector).toBeVisible();
     }
+    const business = page.locator('[data-vector="Бизнес-анализ"]');
+    await expect(business.getByText("Предметная область 1С", { exact: true })).toBeVisible();
+    const economics = business.getByText("Экономика вариантов", { exact: true });
+    if (id === "se-intern" || id === "se-junior") await expect(economics).toHaveCount(0);
+    else await expect(economics).toBeVisible();
+    const effect = business.getByText("Проверка эффекта после запуска", { exact: true });
+    if (id === "se-lead") await expect(effect).toBeVisible();
+    else await expect(effect).toHaveCount(0);
     for (const [assignment, verify] of ASSIGNMENTS) {
       await expect(page.getByText(assignment, { exact: true })).toBeVisible();
       await expect(page.getByText(verify, { exact: true })).toBeVisible();
@@ -130,7 +138,17 @@ test.describe("план и назначение", () => {
     await expect(page.getByRole("link", { name: account.name, exact: true })).toBeVisible();
   }
 
-  test("пул берёт отсутствующий навык и более высокий уровень, не обязанность и не тот же уровень", async ({ page }) => {
+  async function createPlan(page: Page, employee: string, target: string, transition: string) {
+    await page.goto("/idps");
+    await page.getByLabel(/^Сотрудник/).selectOption({ label: employee });
+    await page.getByLabel(/^Цель/).selectOption(target);
+    await page.getByLabel("Начало").fill("2026-03-01");
+    await page.getByLabel("Конец").fill("2026-09-30");
+    await page.getByRole("button", { name: "Создать" }).click();
+    await page.locator("li", { hasText: employee }).getByRole("link", { name: transition }).click();
+  }
+
+  test("пул берёт отсутствующий навык, исключает обязанность и тот же уровень", async ({ page }) => {
     await page.goto("/people");
     await addPerson(page, manager, "lead");
     await addPerson(page, person, "programmer", manager.name);
@@ -141,20 +159,12 @@ test.describe("план и назначение", () => {
 
     await logout(page);
     await login(page, manager);
-    await page.goto("/idps");
-    await page.getByLabel(/^Сотрудник/).selectOption({ label: person.name });
-    await page.getByLabel(/^Цель/).selectOption("se-engineer");
-    await page.getByLabel("Начало").fill("2026-03-01");
-    await page.getByLabel("Конец").fill("2026-09-30");
-    await page.getByRole("button", { name: "Создать" }).click();
-    await page
-      .locator("li", { hasText: person.name })
-      .getByRole("link", { name: "Программист → Инженер решений 1С" })
-      .click();
+    await createPlan(page, person.name, "se-engineer", "Программист → Инженер решений 1С");
 
     const gap = page.locator("optgroup[label='Разрыв']");
     await expect(gap.locator("option", { hasText: "Инженерная самостоятельность 1С" })).toHaveCount(1);
-    await expect(gap.locator("option", { hasText: "Навыки программирования на языке 1С" })).toHaveCount(1);
+    await expect(gap.locator("option", { hasText: "Экономика изменения" })).toHaveCount(1);
+    await expect(gap.locator("option", { hasText: "Навыки программирования на языке 1С" })).toHaveCount(0);
     await expect(gap.locator("option", { hasText: "Инструменты ИИ" })).toHaveCount(0);
     await expect(
       page.locator("optgroup[label='Предыдущие должности'] option", { hasText: "Инструменты ИИ" }),
@@ -204,6 +214,21 @@ test.describe("план и назначение", () => {
     expect(await allowed.text()).not.toContain("Нельзя менять должность этого сотрудника");
     await page.goto(personPath);
     await expect(page.getByRole("link", { name: "Инженер решений 1С", exact: true })).toBeVisible();
+  });
+
+  test("в ИПР старшего инженера на ведущего оба вида анализа растут до уровня 3", async ({ page }) => {
+    const mentor = { login: `e2e.se.mentor.${stamp}`, name: `Наставник ИР ${stamp}`, password: "e2e-se-mentor-password" };
+    const senior = { login: `e2e.se.senior.${stamp}`, name: `Старший ИР ${stamp}`, password: "e2e-se-senior-password" };
+    await page.goto("/people");
+    await addPerson(page, mentor, "lead");
+    await addPerson(page, senior, "se-senior", mentor.name);
+    await logout(page);
+    await login(page, mentor);
+    await createPlan(page, senior.name, "se-lead", "Старший инженер решений 1С → Ведущий инженер решений 1С");
+    const gap = page.locator("optgroup[label='Разрыв']");
+    for (const skill of ["Системный анализ решения", "Бизнес-анализ решения"]) {
+      await expect(gap.locator("option", { hasText: skill })).toHaveText(`${skill} · ур. 3`);
+    }
   });
 });
 

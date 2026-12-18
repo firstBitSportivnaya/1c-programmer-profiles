@@ -9,9 +9,10 @@ import os from "node:os";
 import path from "node:path";
 import { getSqlite, now, resetDbConnection } from "../src/db";
 import { removeDatabase } from "./lib/sqlite-tools";
+import { SOLUTION_ASSIGNMENTS } from "./solution-assignments";
 import { ensureMissingCatalog, retireSideRoles } from "./upgrade-base";
 
-const PROFILE_SIZES = { "se-intern": 20, "se-junior": 25, "se-engineer": 39, "se-senior": 46, "se-lead": 53 };
+const PROFILE_SIZES = { "se-intern": 23, "se-junior": 33, "se-engineer": 52, "se-senior": 59, "se-lead": 66 };
 const NEW_JOBS = Object.keys(PROFILE_SIZES);
 const NEW_COMPETENCIES = [
   "comp-inzhenernaya-samostoyatelnost-1s",
@@ -21,7 +22,7 @@ const NEW_COMPETENCIES = [
   "group-system-analysis",
   "group-business-analysis",
 ];
-const NEW_ASSIGNMENTS = ["asg-se-engineering", "asg-se-systems", "asg-se-business"];
+const NEW_ASSIGNMENTS = SOLUTION_ASSIGNMENTS.map((row) => row.id);
 
 function placeholders(ids: string[]) {
   return ids.map(() => "?").join(", ");
@@ -54,10 +55,10 @@ function stripNewCatalog() {
   const sqlite = getSqlite();
   const jobs = placeholders(NEW_JOBS);
   // Общие с программистами обязанности уже были до появления ветки.
-  const duties = sqlite
-    .prepare("SELECT id FROM competencies WHERE type = 'duty' AND id GLOB 'comp-se-*'")
+  const branchSkills = sqlite
+    .prepare("SELECT id FROM competencies WHERE id GLOB 'comp-se-*'")
     .all() as { id: string }[];
-  const ids = [...NEW_COMPETENCIES, ...duties.map((row) => row.id)];
+  const ids = [...NEW_COMPETENCIES, ...branchSkills.map((row) => row.id)];
   const competencies = placeholders(ids);
   const assignments = placeholders(NEW_ASSIGNMENTS);
   sqlite
@@ -120,7 +121,7 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 40, profiles: 5, transitions: 11, assignments: 3 };
+    const expected = { jobs: 5, competencies: 45, profiles: 5, transitions: 11, assignments: 14 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }
