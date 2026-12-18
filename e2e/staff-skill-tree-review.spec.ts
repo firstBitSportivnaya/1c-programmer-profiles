@@ -228,6 +228,9 @@ async function openTree(page: Page, employee: string) {
 async function openNode(page: Page, competencyId: string) {
   const node = skillNode(page, competencyId);
   await expect(node).toBeVisible();
+  // На широком дереве крайние узлы выходят за границы холста при начальном масштабе.
+  const board = page.getByTestId("skill-board-professional").filter({ has: node });
+  if (await board.count()) await board.getByRole("button", { name: "Fit View" }).click();
   await node.click();
   const panel = nodePanel(page);
   await expect(panel).toBeVisible();

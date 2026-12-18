@@ -17,10 +17,8 @@ const NEW_JOBS = Object.keys(PROFILE_SIZES);
 const NEW_COMPETENCIES = [
   "comp-inzhenernaya-samostoyatelnost-1s",
   "comp-sistemnyi-analiz-resheniya",
-  "comp-biznes-analiz-resheniya",
   "group-engineering-1c",
   "group-system-analysis",
-  "group-business-analysis",
 ];
 const NEW_ASSIGNMENTS = SOLUTION_ASSIGNMENTS.map((row) => row.id);
 
@@ -54,9 +52,9 @@ function fingerprint() {
 function stripNewCatalog() {
   const sqlite = getSqlite();
   const jobs = placeholders(NEW_JOBS);
-  // Общие с программистами обязанности уже были до появления ветки.
+  // Сохраняем общие с программистами навыки, включая бизнес-анализ.
   const branchSkills = sqlite
-    .prepare("SELECT id FROM competencies WHERE id GLOB 'comp-se-*'")
+    .prepare("SELECT id FROM competencies WHERE id GLOB 'comp-se-*' AND (type = 'duty' OR id = 'comp-se-data')")
     .all() as { id: string }[];
   const ids = [...NEW_COMPETENCIES, ...branchSkills.map((row) => row.id)];
   const competencies = placeholders(ids);
@@ -121,7 +119,7 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 45, profiles: 5, transitions: 11, assignments: 14 };
+    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 14 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }
