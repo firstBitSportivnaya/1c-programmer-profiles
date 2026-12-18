@@ -62,7 +62,8 @@ test("карточка новой должности показывает ожи
   for (const [id, name] of PROFILED) {
     await page.goto(`/jobs/${id}/profile`);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
-    await expect(page.getByText("Выяснение потребности и согласование решения")).toBeVisible();
+    await expect(page.getByText("Написание программного кода на языке 1С по техническому заданию (A/02.3)")).toBeVisible();
+    await expect(page.getByText("Сбор исходных данных обследования (A/01.4)")).toBeVisible();
     const technical = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "Технические навыки" }) });
     await technical.getByText("DevOps", { exact: true }).click();
     await technical.getByText("Инструменты ИИ", { exact: true }).click();

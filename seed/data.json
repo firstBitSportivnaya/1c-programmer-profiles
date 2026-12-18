@@ -890,15 +890,239 @@
       "parentId": "group-business-analysis"
     },
     {
-      "id": "comp-se-vyyasnenie-potrebnosti",
-      "name": "Выяснение потребности и согласование решения",
+      "id": "comp-se-a-01-4",
+      "name": "Сбор исходных данных обследования (A/01.4)",
       "description": null,
       "type": "duty",
       "parentId": null
     },
     {
-      "id": "comp-se-realizaciya-i-priemka",
-      "name": "Реализация изменения и приёмка",
+      "id": "comp-se-a-02-4",
+      "name": "Описание деятельности и работы пользователей (A/02.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-03-4",
+      "name": "Описание устройства систем-аналогов (A/03.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-04-4",
+      "name": "Образцы данных и агрегаты из систем-аналогов (A/04.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-05-4",
+      "name": "Документация обследования и приёмки (A/05.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-06-4",
+      "name": "Постановка задачи на элемент поставки (A/06.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-07-4",
+      "name": "Сопровождение требований по элементу поставки (A/07.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-08-4",
+      "name": "Предварительные испытания элемента поставки (A/08.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-a-09-4",
+      "name": "Эксплуатационная документация по элементу поставки (A/09.4)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-01-5",
+      "name": "Систематизация фактов, требований и открытых вопросов (B/01.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-02-5",
+      "name": "Логическое проектирование системы (B/02.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-03-5",
+      "name": "Техническое решение с деталями реализации (B/03.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-04-5",
+      "name": "Постановка задачи на подсистему (B/04.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-05-5",
+      "name": "Согласование проектных решений (B/05.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-a-01-5",
+      "name": "Выявление заинтересованных сторон (A/01.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-a-02-5",
+      "name": "Взаимодействие с заинтересованными сторонами (A/02.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-b-01-5",
+      "name": "Требования к выбранному решению и управление ими (B/01.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-b-02-5",
+      "name": "Подготовка к проведению изменений (B/02.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-b-03-5",
+      "name": "Мониторинг параметров изменений (B/03.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-b-04-5",
+      "name": "Оценка успешности изменений (B/04.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-b-05-5",
+      "name": "Мониторинг заинтересованных сторон (B/05.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-c-001-5",
+      "name": "Сбор информации о бизнес-проблеме (C/001.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-c-002-5",
+      "name": "Выявление истинной бизнес-проблемы (C/002.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-06-5",
+      "name": "Управление изменениями требований и проектных решений (B/06.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-07-5",
+      "name": "Испытания подсистемы или очереди (B/07.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-b-08-5",
+      "name": "Сопровождение требований подсистемы (B/08.5)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-02-6",
+      "name": "Обследование текущей ситуации (C/02.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-03-6",
+      "name": "Концептуально-логическое проектирование (C/03.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-01-6",
+      "name": "Выявление требований и проектных решений по системе (C/01.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-04-6",
+      "name": "Поддержка выбора концепции (C/04.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-05-6",
+      "name": "Техническое задание на систему (C/05.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-c-06-6",
+      "name": "Методическое сопровождение испытаний (C/06.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-d-01-6",
+      "name": "Формирование возможных решений (D/01.6)",
+      "description": null,
+      "type": "duty",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-ba-d-02-6",
+      "name": "Обоснование и выбор решения (D/02.6)",
       "description": null,
       "type": "duty",
       "parentId": null
@@ -2504,16 +2728,88 @@
           "sortOrder": 5
         },
         {
-          "competencyId": "comp-se-vyyasnenie-potrebnosti",
-          "level": null,
-          "criteria": "По образцу описывает сценарий пользователя и собирает примеры данных для наставника.",
+          "competencyId": "comp-gramotnaya-pismennaya-rech",
+          "level": 1,
+          "criteria": "Пишет без грубых ошибок; описание проблемы понятно наставнику без уточняющих вопросов",
           "sortOrder": 6
         },
         {
-          "competencyId": "comp-se-realizaciya-i-priemka",
-          "level": null,
-          "criteria": "Выполняет и проверяет часть задачи под руководством наставника.",
+          "competencyId": "comp-samostoyatelnost",
+          "level": 1,
+          "criteria": "Выполняет задачи плана развития без напоминаний, о затруднении сообщает сам",
           "sortOrder": 7
+        },
+        {
+          "competencyId": "comp-obuchaemost",
+          "level": 1,
+          "criteria": "Осваивает материалы индивидуального плана развития в согласованные сроки; задаёт вопрос наставнику до того, как задача просрочена",
+          "sortOrder": 8
+        },
+        {
+          "competencyId": "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki",
+          "level": 1,
+          "criteria": "Соблюдает правила переписки компании, отвечает в рабочее время, уважителен к коллегам и клиентам",
+          "sortOrder": 9
+        },
+        {
+          "competencyId": "comp-effektivnoe-vzaimodeistvie-v-komande",
+          "level": 1,
+          "criteria": "Задаёт вопрос наставнику, когда застрял, и не прячет незакрытую задачу",
+          "sortOrder": 10
+        },
+        {
+          "competencyId": "comp-napisanie-programmnogo-koda-na-yazyke-1s-po-tehnicheskomu-zadaniyu-a-02-03",
+          "level": null,
+          "criteria": "Пишет учебный фрагмент на языке 1С по образцу наставника: процедура, условие и обращение к данным.",
+          "sortOrder": 11
+        },
+        {
+          "competencyId": "comp-proverka-i-otladka-programmnogo-koda-a-05-03",
+          "level": null,
+          "criteria": "По образцу наставника находит расхождение учебного фрагмента с примером и исправляет его.",
+          "sortOrder": 12
+        },
+        {
+          "competencyId": "comp-se-a-01-4",
+          "level": null,
+          "criteria": "Собирает по списку наставника документы, формы и примеры данных и складывает их в указанное место.",
+          "sortOrder": 13
+        },
+        {
+          "competencyId": "comp-se-a-02-4",
+          "level": null,
+          "criteria": "По образцу описывает, кто выполняет шаг и какой результат видит пользователь.",
+          "sortOrder": 14
+        },
+        {
+          "competencyId": "comp-se-a-03-4",
+          "level": null,
+          "criteria": "По образцу называет, в каком объекте аналога лежит пример, и не путает его с новой доработкой.",
+          "sortOrder": 15
+        },
+        {
+          "competencyId": "comp-se-a-04-4",
+          "level": null,
+          "criteria": "Снимает по образцу примеры строк и одно итоговое значение и сверяет их с наставником.",
+          "sortOrder": 16
+        },
+        {
+          "competencyId": "comp-se-a-05-4",
+          "level": null,
+          "criteria": "Оформляет заметку обследования по шаблону наставника: источник, факт, открытый вопрос.",
+          "sortOrder": 17
+        },
+        {
+          "competencyId": "comp-obuchenie-razrabotke-na-yazyke-1s-pod-kontrolem-nastavnika",
+          "level": null,
+          "criteria": "Выполняет учебные шаги обследования и кода по образцу наставника и сдаёт их ему.",
+          "sortOrder": 18
+        },
+        {
+          "competencyId": "comp-izuchenie-i-ispolnenie-vnutrennih-pravil-raboty-v-kompanii",
+          "level": null,
+          "criteria": "Называет правило, по которому сдаёт материалы, и соблюдает его в учебной задаче.",
+          "sortOrder": 19
         }
       ]
     },
@@ -2557,16 +2853,118 @@
           "sortOrder": 5
         },
         {
-          "competencyId": "comp-se-vyyasnenie-potrebnosti",
-          "level": null,
-          "criteria": "Уточняет цель и исключения локальной задачи и согласует решение с наставником.",
+          "competencyId": "comp-gramotnaya-pismennaya-rech",
+          "level": 1,
+          "criteria": "Оформляет комментарий к задаче так, что по нему понятно, что сделано и что осталось",
           "sortOrder": 6
         },
         {
-          "competencyId": "comp-se-realizaciya-i-priemka",
-          "level": null,
-          "criteria": "Настраивает или дорабатывает решение и проверяет основной сценарий и исключение.",
+          "competencyId": "comp-samostoyatelnost",
+          "level": 1,
+          "criteria": "Доводит типовую задачу до результата, обращаясь к наставнику на контрольных точках",
           "sortOrder": 7
+        },
+        {
+          "competencyId": "comp-obuchaemost",
+          "level": 2,
+          "criteria": "Осваивает незнакомый механизм платформы по ИТС и документации; после разбора ошибки не повторяет её",
+          "sortOrder": 8
+        },
+        {
+          "competencyId": "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki",
+          "level": 1,
+          "criteria": "Ведёт переписку по задаче полно: тема, контекст, вопрос, срок; не теряет письма",
+          "sortOrder": 9
+        },
+        {
+          "competencyId": "comp-effektivnoe-vzaimodeistvie-v-komande",
+          "level": 1,
+          "criteria": "Открыт к команде: спокойно обсуждает спорное, просит помощь и не скрывает трудности",
+          "sortOrder": 10
+        },
+        {
+          "competencyId": "comp-umenie-iskat-informaciyu-iz-tematicheskih-istochnikov",
+          "level": 2,
+          "criteria": "Ищет решение в ИТС, синтаксис-помощнике и тематических источниках до обращения к коллеге",
+          "sortOrder": 11
+        },
+        {
+          "competencyId": "comp-napisanie-programmnogo-koda-na-yazyke-1s-po-tehnicheskomu-zadaniyu-a-02-03",
+          "level": null,
+          "criteria": "Дорабатывает локальный фрагмент по согласованной постановке и показывает наставнику, что изменилось в поведении.",
+          "sortOrder": 12
+        },
+        {
+          "competencyId": "comp-proverka-i-otladka-programmnogo-koda-a-05-03",
+          "level": null,
+          "criteria": "Отлаживает локальную доработку: воспроизводит ошибку, исправляет и показывает наставнику повторную проверку.",
+          "sortOrder": 13
+        },
+        {
+          "competencyId": "comp-se-a-01-4",
+          "level": null,
+          "criteria": "Сам собирает материалы локальной задачи и отмечает, какого источника не хватает.",
+          "sortOrder": 14
+        },
+        {
+          "competencyId": "comp-se-a-02-4",
+          "level": null,
+          "criteria": "Описывает локальную деятельность и работу пользователя своими словами и сверяет текст с наставником.",
+          "sortOrder": 15
+        },
+        {
+          "competencyId": "comp-se-a-03-4",
+          "level": null,
+          "criteria": "Описывает, как локальная задача устроена в системе-аналоге, и показывает это наставнику на экране.",
+          "sortOrder": 16
+        },
+        {
+          "competencyId": "comp-se-a-04-4",
+          "level": null,
+          "criteria": "Готовит примеры данных локальной задачи и одно исключение, по которому пример не сходится.",
+          "sortOrder": 17
+        },
+        {
+          "competencyId": "comp-se-a-05-4",
+          "level": null,
+          "criteria": "Ведёт комплект локальной задачи: обследование, постановка и результат проверки лежат в согласованном месте.",
+          "sortOrder": 18
+        },
+        {
+          "competencyId": "comp-obuchenie-razrabotke-na-yazyke-1s-pod-kontrolem-nastavnika",
+          "level": null,
+          "criteria": "Доводит локальную задачу по плану наставника и сам показывает результат на контрольных точках.",
+          "sortOrder": 19
+        },
+        {
+          "competencyId": "comp-izuchenie-i-ispolnenie-vnutrennih-pravil-raboty-v-kompanii",
+          "level": null,
+          "criteria": "Применяет правила отдела к локальной задаче: где хранить материалы, кого спросить и что нельзя менять самому.",
+          "sortOrder": 20
+        },
+        {
+          "competencyId": "comp-se-a-06-4",
+          "level": null,
+          "criteria": "Формулирует цель локальной доработки, основной сценарий и одно исключение и согласует текст с наставником.",
+          "sortOrder": 21
+        },
+        {
+          "competencyId": "comp-se-a-07-4",
+          "level": null,
+          "criteria": "Следит, чтобы локальная доработка не разошлась с согласованной постановкой, и зовёт наставника при расхождении.",
+          "sortOrder": 22
+        },
+        {
+          "competencyId": "comp-se-a-08-4",
+          "level": null,
+          "criteria": "Проверяет локальный элемент на основном сценарии и одном исключении и показывает результат наставнику.",
+          "sortOrder": 23
+        },
+        {
+          "competencyId": "comp-se-a-09-4",
+          "level": null,
+          "criteria": "Пишет короткую инструкцию к локальному элементу: кто запускает, какие данные нужны, что считается успехом.",
+          "sortOrder": 24
         }
       ]
     },
@@ -2610,16 +3008,202 @@
           "sortOrder": 5
         },
         {
-          "competencyId": "comp-se-vyyasnenie-potrebnosti",
-          "level": null,
-          "criteria": "Выясняет причину запроса, сравнивает подходящие варианты и согласует критерии приёмки.",
+          "competencyId": "comp-gramotnaya-pismennaya-rech",
+          "level": 2,
+          "criteria": "Пишет инструкцию пользователю и описание доработки, которые не требуют переписывания",
           "sortOrder": 6
         },
         {
-          "competencyId": "comp-se-realizaciya-i-priemka",
-          "level": null,
-          "criteria": "Реализует типовое изменение в пределах подсистемы и проводит приёмку с заказчиком.",
+          "competencyId": "comp-samostoyatelnost",
+          "level": 2,
+          "criteria": "Ведёт задачу от постановки до сдачи без контроля: сам уточняет требования и проверяет результат",
           "sortOrder": 7
+        },
+        {
+          "competencyId": "comp-obuchaemost",
+          "level": 2,
+          "criteria": "Самостоятельно разбирается в незнакомой подсистеме типовой конфигурации в объёме, нужном для задачи",
+          "sortOrder": 8
+        },
+        {
+          "competencyId": "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki",
+          "level": 2,
+          "criteria": "Самостоятельно переписывается с заказчиком по своим задачам и фиксирует договорённости письменно",
+          "sortOrder": 9
+        },
+        {
+          "competencyId": "comp-effektivnoe-vzaimodeistvie-v-komande",
+          "level": 2,
+          "criteria": "Договаривается о стыке задач с соседними разработчиками, не меняет чужой код молча",
+          "sortOrder": 10
+        },
+        {
+          "competencyId": "comp-umenie-iskat-informaciyu-iz-tematicheskih-istochnikov",
+          "level": 2,
+          "criteria": "Находит ответ в исходниках типовой конфигурации и БСП, а не только в статьях",
+          "sortOrder": 11
+        },
+        {
+          "competencyId": "comp-upravlenie-vremenem",
+          "level": 1,
+          "criteria": "Планирует свой день, расставляет приоритеты, о риске срыва предупреждает заранее",
+          "sortOrder": 12
+        },
+        {
+          "competencyId": "comp-napisanie-programmnogo-koda-na-yazyke-1s-po-tehnicheskomu-zadaniyu-a-02-03",
+          "level": null,
+          "criteria": "Меняет код в пределах подсистемы по согласованной постановке и сам проверяет основной сценарий.",
+          "sortOrder": 13
+        },
+        {
+          "competencyId": "comp-proverka-i-otladka-programmnogo-koda-a-05-03",
+          "level": null,
+          "criteria": "Сам воспроизводит дефект в подсистеме, исправляет причину и закрывает основной сценарий.",
+          "sortOrder": 14
+        },
+        {
+          "competencyId": "comp-se-a-01-4",
+          "level": null,
+          "criteria": "Собирает исходные данные по подсистеме и отделяет подтверждённый документ от пересказа.",
+          "sortOrder": 15
+        },
+        {
+          "competencyId": "comp-se-a-02-4",
+          "level": null,
+          "criteria": "Описывает деятельность по подсистеме так, чтобы по тексту было видно действующее лицо, шаг и результат.",
+          "sortOrder": 16
+        },
+        {
+          "competencyId": "comp-se-a-03-4",
+          "level": null,
+          "criteria": "Описывает устройство аналога в пределах подсистемы: объекты, откуда берутся данные и куда пишется результат.",
+          "sortOrder": 17
+        },
+        {
+          "competencyId": "comp-se-a-04-4",
+          "level": null,
+          "criteria": "Собирает образцы и агрегаты по подсистеме и связывает их с критерием приёмки.",
+          "sortOrder": 18
+        },
+        {
+          "competencyId": "comp-se-a-05-4",
+          "level": null,
+          "criteria": "Собирает комплект по подсистеме так, чтобы согласующий нашёл требование, решение и протокол проверки.",
+          "sortOrder": 19
+        },
+        {
+          "competencyId": "comp-se-a-06-4",
+          "level": null,
+          "criteria": "Ставит задачу на элемент поставки в пределах подсистемы: цель, границы, данные и критерий готовности.",
+          "sortOrder": 20
+        },
+        {
+          "competencyId": "comp-se-a-07-4",
+          "level": null,
+          "criteria": "Сверяет реализацию элемента с постановкой и записывает, какое требование ещё не закрыто.",
+          "sortOrder": 21
+        },
+        {
+          "competencyId": "comp-se-a-08-4",
+          "level": null,
+          "criteria": "Проводит предварительные испытания элемента по согласованным критериям и фиксирует дефект отдельно от новой хотелки.",
+          "sortOrder": 22
+        },
+        {
+          "competencyId": "comp-se-a-09-4",
+          "level": null,
+          "criteria": "Описывает эксплуатацию элемента так, чтобы пользователь подсистемы повторил основной сценарий без автора.",
+          "sortOrder": 23
+        },
+        {
+          "competencyId": "comp-proverka-rabotosposobnosti-dorabotok-konfiguracii-b-03-4",
+          "level": null,
+          "criteria": "Проверяет доработку подсистемы на согласованных сценариях и отделяет дефект от нового требования.",
+          "sortOrder": 24
+        },
+        {
+          "competencyId": "comp-se-b-01-5",
+          "level": null,
+          "criteria": "Раскладывает материалы подсистемы на факты, требования, решения и открытые вопросы без противоречий в одном списке.",
+          "sortOrder": 25
+        },
+        {
+          "competencyId": "comp-se-b-02-5",
+          "level": null,
+          "criteria": "Описывает логику подсистемы: объекты, связи и какой шаг пользователя чем обеспечивается.",
+          "sortOrder": 26
+        },
+        {
+          "competencyId": "comp-se-b-03-5",
+          "level": null,
+          "criteria": "Выбирает способ реализации в подсистеме и записывает, что настраивается типовым механизмом, а что пишется кодом.",
+          "sortOrder": 27
+        },
+        {
+          "competencyId": "comp-se-b-04-5",
+          "level": null,
+          "criteria": "Ставит задачу на подсистему: границы, данные, интеграции внутри неё и критерий приёмки.",
+          "sortOrder": 28
+        },
+        {
+          "competencyId": "comp-se-b-05-5",
+          "level": null,
+          "criteria": "Согласует проектное решение по подсистеме с владельцем процесса и фиксирует отказ или правку.",
+          "sortOrder": 29
+        },
+        {
+          "competencyId": "comp-se-ba-a-01-5",
+          "level": null,
+          "criteria": "Называет заинтересованных по подсистеме и отделяет того, кто подтверждает правило, от того, кто только пользуется результатом.",
+          "sortOrder": 30
+        },
+        {
+          "competencyId": "comp-se-ba-a-02-5",
+          "level": null,
+          "criteria": "Ведёт согласование по подсистеме так, чтобы у каждой договорённости был автор и формулировка.",
+          "sortOrder": 31
+        },
+        {
+          "competencyId": "comp-se-ba-b-01-5",
+          "level": null,
+          "criteria": "Ведёт требования уже выбранного решения по подсистеме и отличает правку требования от новой хотелки.",
+          "sortOrder": 32
+        },
+        {
+          "competencyId": "comp-se-ba-b-02-5",
+          "level": null,
+          "criteria": "Готовит проведение изменения в подсистеме: кого предупредить, какие данные нужны в день запуска, как откатить шаг.",
+          "sortOrder": 33
+        },
+        {
+          "competencyId": "comp-se-ba-b-03-5",
+          "level": null,
+          "criteria": "Следит за согласованными параметрами изменения в подсистеме и сообщает о срыве до того, как срок вышел.",
+          "sortOrder": 34
+        },
+        {
+          "competencyId": "comp-se-ba-b-04-5",
+          "level": null,
+          "criteria": "Сравнивает результат изменения в подсистеме с заранее названным признаком успеха, а не с новым ожиданием.",
+          "sortOrder": 35
+        },
+        {
+          "competencyId": "comp-se-ba-b-05-5",
+          "level": null,
+          "criteria": "Замечает, что сторона по подсистеме выбыла или сменила позицию, и обновляет перечень до следующего согласования.",
+          "sortOrder": 36
+        },
+        {
+          "competencyId": "comp-se-ba-c-001-5",
+          "level": null,
+          "criteria": "Собирает, какую работу пользователя не закрывает подсистема, и подтверждает это примером, а не общим отзывом.",
+          "sortOrder": 37
+        },
+        {
+          "competencyId": "comp-se-ba-c-002-5",
+          "level": null,
+          "criteria": "Отделяет причину запроса по подсистеме от уже предложенного решения и записывает обе формулировки.",
+          "sortOrder": 38
         }
       ]
     },
@@ -2663,16 +3247,244 @@
           "sortOrder": 5
         },
         {
-          "competencyId": "comp-se-vyyasnenie-potrebnosti",
-          "level": null,
-          "criteria": "Обследует процесс на стыке подсистем и сравнивает стоимость, риски и ожидаемый эффект.",
+          "competencyId": "comp-gramotnaya-pismennaya-rech",
+          "level": 2,
+          "criteria": "Формулирует техническое решение письменно так, что по нему может работать другой разработчик",
           "sortOrder": 6
         },
         {
-          "competencyId": "comp-se-realizaciya-i-priemka",
-          "level": null,
-          "criteria": "Проектирует изменения в данных и смежных системах и организует сквозную проверку.",
+          "competencyId": "comp-samostoyatelnost",
+          "level": 3,
+          "criteria": "Берёт задачу с неполной постановкой и сам добирает недостающее у заказчика и аналитика",
           "sortOrder": 7
+        },
+        {
+          "competencyId": "comp-obuchaemost",
+          "level": 2,
+          "criteria": "Осваивает смежные технологии под задачу (СУБД, интеграции, Linux) и оценивает их применимость к нашим проектам",
+          "sortOrder": 8
+        },
+        {
+          "competencyId": "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki",
+          "level": 2,
+          "criteria": "Ведёт сложную переписку — разногласия по объёму, срокам, качеству — без эскалации на руководителя",
+          "sortOrder": 9
+        },
+        {
+          "competencyId": "comp-effektivnoe-vzaimodeistvie-v-komande",
+          "level": 2,
+          "criteria": "Разбирает технические разногласия в команде и доводит их до общего решения",
+          "sortOrder": 10
+        },
+        {
+          "competencyId": "comp-umenie-iskat-informaciyu-iz-tematicheskih-istochnikov",
+          "level": 3,
+          "criteria": "Проверяет найденное решение на применимость и риски, отличает совет с форума от стандарта ИТС",
+          "sortOrder": 11
+        },
+        {
+          "competencyId": "comp-upravlenie-vremenem",
+          "level": 2,
+          "criteria": "Оценивает трудоёмкость своих задач с приемлемой точностью и укладывается в оценку",
+          "sortOrder": 12
+        },
+        {
+          "competencyId": "comp-kommunikabelnost",
+          "level": 2,
+          "criteria": "Сам проводит встречу с ключевым пользователем по своей задаче",
+          "sortOrder": 13
+        },
+        {
+          "competencyId": "comp-nastavnichestvo-i-peredacha-znanii",
+          "level": 1,
+          "criteria": "Наставляет младших: разбирает их задачи, проверяет решения, отвечает на вопросы",
+          "sortOrder": 14
+        },
+        {
+          "competencyId": "comp-napisanie-programmnogo-koda-na-yazyke-1s-po-tehnicheskomu-zadaniyu-a-02-03",
+          "level": null,
+          "criteria": "Меняет код на стыке подсистем так, чтобы согласованный сценарий не разъехался с соседним учётом.",
+          "sortOrder": 15
+        },
+        {
+          "competencyId": "comp-proverka-i-otladka-programmnogo-koda-a-05-03",
+          "level": null,
+          "criteria": "Разбирает дефект на стыке подсистем и показывает, какой контур дал сбой.",
+          "sortOrder": 16
+        },
+        {
+          "competencyId": "comp-se-a-01-4",
+          "level": null,
+          "criteria": "Собирает данные на стыке подсистем и показывает, какие источники противоречат друг другу.",
+          "sortOrder": 17
+        },
+        {
+          "competencyId": "comp-se-a-02-4",
+          "level": null,
+          "criteria": "Описывает деятельность на стыке подсистем и показывает, где заканчивается ответственность одной команды.",
+          "sortOrder": 18
+        },
+        {
+          "competencyId": "comp-se-a-03-4",
+          "level": null,
+          "criteria": "Сравнивает устройство аналогов на стыке подсистем и называет, что переносится, а что нет.",
+          "sortOrder": 19
+        },
+        {
+          "competencyId": "comp-se-a-04-4",
+          "level": null,
+          "criteria": "Собирает образцы на стыке подсистем и показывает, какой агрегат расходится.",
+          "sortOrder": 20
+        },
+        {
+          "competencyId": "comp-se-a-05-4",
+          "level": null,
+          "criteria": "Собирает комплект на стыке подсистем и показывает, какой документ закрывает какой контур.",
+          "sortOrder": 21
+        },
+        {
+          "competencyId": "comp-se-a-06-4",
+          "level": null,
+          "criteria": "Ставит задачу на элемент, который затрагивает соседнюю подсистему, и называет, чей сценарий нельзя сломать.",
+          "sortOrder": 22
+        },
+        {
+          "competencyId": "comp-se-a-07-4",
+          "level": null,
+          "criteria": "Ведёт требования элемента на стыке подсистем и не даёт закрыть работу при незакрытом соседнем сценарии.",
+          "sortOrder": 23
+        },
+        {
+          "competencyId": "comp-se-a-08-4",
+          "level": null,
+          "criteria": "Проводит испытания элемента на стыке подсистем и показывает, какой сценарий соседа задет.",
+          "sortOrder": 24
+        },
+        {
+          "competencyId": "comp-se-a-09-4",
+          "level": null,
+          "criteria": "Дописывает инструкцию элемента там, где он стыкуется с соседней подсистемой.",
+          "sortOrder": 25
+        },
+        {
+          "competencyId": "comp-proverka-rabotosposobnosti-dorabotok-konfiguracii-b-03-4",
+          "level": null,
+          "criteria": "Организует проверку доработки на стыке подсистем и фиксирует, какой сценарий не сошёлся.",
+          "sortOrder": 26
+        },
+        {
+          "competencyId": "comp-se-b-01-5",
+          "level": null,
+          "criteria": "Систематизирует факты на стыке подсистем и показывает, какое противоречие ещё не снято.",
+          "sortOrder": 27
+        },
+        {
+          "competencyId": "comp-se-b-02-5",
+          "level": null,
+          "criteria": "Проектирует логику на стыке подсистем и показывает, какие данные переходят границу.",
+          "sortOrder": 28
+        },
+        {
+          "competencyId": "comp-se-b-03-5",
+          "level": null,
+          "criteria": "Сравнивает два способа реализации на стыке подсистем и называет цену, риск и что ломается при обновлении.",
+          "sortOrder": 29
+        },
+        {
+          "competencyId": "comp-se-b-04-5",
+          "level": null,
+          "criteria": "Ставит задачу на подсистему с учётом соседнего контура и называет, чей результат зависит от этой работы.",
+          "sortOrder": 30
+        },
+        {
+          "competencyId": "comp-se-b-05-5",
+          "level": null,
+          "criteria": "Доводит согласование решения на стыке подсистем до всех затронутых владельцев, а не до одного.",
+          "sortOrder": 31
+        },
+        {
+          "competencyId": "comp-se-ba-a-01-5",
+          "level": null,
+          "criteria": "Собирает стороны на стыке подсистем и показывает, чьё согласие ещё не получено.",
+          "sortOrder": 32
+        },
+        {
+          "competencyId": "comp-se-ba-a-02-5",
+          "level": null,
+          "criteria": "Снимает разногласие сторон на стыке подсистем и записывает, к какому решению пришли.",
+          "sortOrder": 33
+        },
+        {
+          "competencyId": "comp-se-ba-b-01-5",
+          "level": null,
+          "criteria": "Ведёт требования решения на стыке подсистем и показывает, какое изменение требования задевает соседа.",
+          "sortOrder": 34
+        },
+        {
+          "competencyId": "comp-se-ba-b-02-5",
+          "level": null,
+          "criteria": "Готовит запуск на стыке подсистем и называет, какой соседний контур останавливается вместе с этим.",
+          "sortOrder": 35
+        },
+        {
+          "competencyId": "comp-se-ba-b-03-5",
+          "level": null,
+          "criteria": "Следит за параметрами на стыке подсистем и показывает, какой контур тянет срок или объём.",
+          "sortOrder": 36
+        },
+        {
+          "competencyId": "comp-se-ba-b-04-5",
+          "level": null,
+          "criteria": "Оценивает результат на стыке подсистем и разделяет успех одного контура и провал соседнего.",
+          "sortOrder": 37
+        },
+        {
+          "competencyId": "comp-se-ba-b-05-5",
+          "level": null,
+          "criteria": "Отслеживает стороны на стыке подсистем и показывает, чья позиция изменилась после согласования.",
+          "sortOrder": 38
+        },
+        {
+          "competencyId": "comp-se-ba-c-001-5",
+          "level": null,
+          "criteria": "Собирает проявления проблемы на стыке подсистем и не сводит их к одной цитате.",
+          "sortOrder": 39
+        },
+        {
+          "competencyId": "comp-se-ba-c-002-5",
+          "level": null,
+          "criteria": "Показывает на стыке подсистем, какая формулировка проблемы общая, а какая относится только к одному контуру.",
+          "sortOrder": 40
+        },
+        {
+          "competencyId": "comp-se-b-06-5",
+          "level": null,
+          "criteria": "Принимает или отклоняет изменение требования на стыке подсистем и записывает, что из-за этого пересогласовать.",
+          "sortOrder": 41
+        },
+        {
+          "competencyId": "comp-se-b-07-5",
+          "level": null,
+          "criteria": "Сопровождает испытания очереди на стыке подсистем по согласованным требованиям и отделяет дефект от нового объёма.",
+          "sortOrder": 42
+        },
+        {
+          "competencyId": "comp-se-b-08-5",
+          "level": null,
+          "criteria": "Сопровождает требования подсистемы после сдачи очереди и показывает, какое требование ещё живёт в следующей.",
+          "sortOrder": 43
+        },
+        {
+          "competencyId": "comp-se-c-02-6",
+          "level": null,
+          "criteria": "Организует обследование на стыке подсистем: источники, участники, факты и границы, которые ещё не подтверждены.",
+          "sortOrder": 44
+        },
+        {
+          "competencyId": "comp-se-c-03-6",
+          "level": null,
+          "criteria": "Проектирует концепцию на стыке подсистем: границы, потоки данных, стоимость, риск и ожидаемый эффект.",
+          "sortOrder": 45
         }
       ]
     },
@@ -2716,16 +3528,286 @@
           "sortOrder": 5
         },
         {
-          "competencyId": "comp-se-vyyasnenie-potrebnosti",
-          "level": null,
-          "criteria": "Согласует границы и эффект изменения для нескольких команд.",
+          "competencyId": "comp-gramotnaya-pismennaya-rech",
+          "level": 3,
+          "criteria": "Пишет документы, уходящие заказчику; вычитывает и правит тексты команды",
           "sortOrder": 6
         },
         {
-          "competencyId": "comp-se-realizaciya-i-priemka",
-          "level": null,
-          "criteria": "Принимает ключевые технические решения, разбирает критические участки и согласует с владельцем процесса способ оценки результата после запуска.",
+          "competencyId": "comp-samostoyatelnost",
+          "level": 3,
+          "criteria": "Отвечает за результат направления, а не отдельной задачи; сам определяет, что должно быть сделано",
           "sortOrder": 7
+        },
+        {
+          "competencyId": "comp-obuchaemost",
+          "level": 2,
+          "criteria": "Осваивает новую предметную область или технологию и переносит знание в команду: разбор, заметка в базе знаний",
+          "sortOrder": 8
+        },
+        {
+          "competencyId": "comp-navyki-delovoi-perepiski-i-soblyudenie-korporativnoi-etiki",
+          "level": 3,
+          "criteria": "Отвечает за тон и содержание коммуникации команды с заказчиком, разбирает конфликтные переписки",
+          "sortOrder": 9
+        },
+        {
+          "competencyId": "comp-effektivnoe-vzaimodeistvie-v-komande",
+          "level": 3,
+          "criteria": "Организует взаимодействие команды и распределение знаний, не допускает единственного носителя компетенции",
+          "sortOrder": 10
+        },
+        {
+          "competencyId": "comp-umenie-iskat-informaciyu-iz-tematicheskih-istochnikov",
+          "level": 3,
+          "criteria": "Формирует для команды набор проверенных источников и правила их применения",
+          "sortOrder": 11
+        },
+        {
+          "competencyId": "comp-upravlenie-vremenem",
+          "level": 3,
+          "criteria": "Планирует загрузку направления, согласует сроки с заказчиком и защищает реалистичную оценку",
+          "sortOrder": 12
+        },
+        {
+          "competencyId": "comp-kommunikabelnost",
+          "level": 3,
+          "criteria": "Умение взаимодействовать с клиентом",
+          "sortOrder": 13
+        },
+        {
+          "competencyId": "comp-upravlenie-komandoi",
+          "level": 1,
+          "criteria": "Распределяет задачи команды между разработчиками и проверяет сдачу",
+          "sortOrder": 14
+        },
+        {
+          "competencyId": "comp-nastavnichestvo-i-peredacha-znanii",
+          "level": 2,
+          "criteria": "Отвечает за ввод новых сотрудников в проект и рост команды: планы развития, разборы, обмен опытом",
+          "sortOrder": 15
+        },
+        {
+          "competencyId": "comp-napisanie-programmnogo-koda-na-yazyke-1s-po-tehnicheskomu-zadaniyu-a-02-03",
+          "level": null,
+          "criteria": "Принимает ключевой участок кода для нескольких команд и показывает, что оставил и почему.",
+          "sortOrder": 16
+        },
+        {
+          "competencyId": "comp-proverka-i-otladka-programmnogo-koda-a-05-03",
+          "level": null,
+          "criteria": "Разбирает критический дефект до выпуска и фиксирует, что менять в коде, а что оставить.",
+          "sortOrder": 17
+        },
+        {
+          "competencyId": "comp-se-a-01-4",
+          "level": null,
+          "criteria": "Задаёт нескольким командам состав обязательных исходных данных и проверяет полноту комплекта до проектирования.",
+          "sortOrder": 18
+        },
+        {
+          "competencyId": "comp-se-a-02-4",
+          "level": null,
+          "criteria": "Согласует описание деятельности для нескольких команд и фиксирует, какой шаг остаётся спорным.",
+          "sortOrder": 19
+        },
+        {
+          "competencyId": "comp-se-a-03-4",
+          "level": null,
+          "criteria": "Фиксирует для нескольких команд, какие решения аналога принимаются за образец и какие отвергаются.",
+          "sortOrder": 20
+        },
+        {
+          "competencyId": "comp-se-a-04-4",
+          "level": null,
+          "criteria": "Задаёт, какие образцы данных обязательны для приёмки несколькими командами, и проверяет, что комплект собран.",
+          "sortOrder": 21
+        },
+        {
+          "competencyId": "comp-se-a-05-4",
+          "level": null,
+          "criteria": "Задаёт нескольким командам состав комплекта к сдаче и не принимает работу без недостающего документа.",
+          "sortOrder": 22
+        },
+        {
+          "competencyId": "comp-se-a-06-4",
+          "level": null,
+          "criteria": "Согласует постановку элемента, от которого зависят несколько команд, и фиксирует открытые вопросы до разработки.",
+          "sortOrder": 23
+        },
+        {
+          "competencyId": "comp-se-a-07-4",
+          "level": null,
+          "criteria": "Держит требования элемента до выпуска несколькими командами и показывает, что изменилось после согласования.",
+          "sortOrder": 24
+        },
+        {
+          "competencyId": "comp-se-a-08-4",
+          "level": null,
+          "criteria": "Принимает решение, можно ли отдавать элемент в общую сдачу, и называет незакрытый дефект, если нельзя.",
+          "sortOrder": 25
+        },
+        {
+          "competencyId": "comp-se-a-09-4",
+          "level": null,
+          "criteria": "Проверяет, что эксплуатационные инструкции элементов сходятся для нескольких команд и не противоречат друг другу.",
+          "sortOrder": 26
+        },
+        {
+          "competencyId": "comp-proverka-rabotosposobnosti-dorabotok-konfiguracii-b-03-4",
+          "level": null,
+          "criteria": "Задаёт нескольким командам, какая проверка обязательна до выпуска, и не пропускает контур без результата.",
+          "sortOrder": 27
+        },
+        {
+          "competencyId": "comp-se-b-01-5",
+          "level": null,
+          "criteria": "Держит общий перечень фактов и открытых вопросов для нескольких команд и закрывает пункт только подтверждённым решением.",
+          "sortOrder": 28
+        },
+        {
+          "competencyId": "comp-se-b-02-5",
+          "level": null,
+          "criteria": "Согласует логическую схему для нескольких команд и фиксирует, какой контур в неё не входит.",
+          "sortOrder": 29
+        },
+        {
+          "competencyId": "comp-se-b-03-5",
+          "level": null,
+          "criteria": "Утверждает техническое решение для нескольких команд и показывает, какой вариант отвергнут и почему.",
+          "sortOrder": 30
+        },
+        {
+          "competencyId": "comp-se-b-04-5",
+          "level": null,
+          "criteria": "Согласует постановку подсистемы, которую ждут несколько команд, и не отдаёт её в работу с открытой границей.",
+          "sortOrder": 31
+        },
+        {
+          "competencyId": "comp-se-b-05-5",
+          "level": null,
+          "criteria": "Фиксирует итог согласования для нескольких команд: что принято, что отклонено и кто это подтвердил.",
+          "sortOrder": 32
+        },
+        {
+          "competencyId": "comp-se-ba-a-01-5",
+          "level": null,
+          "criteria": "Утверждает перечень сторон для изменения нескольких команд и не начинает проектирование без владельца процесса.",
+          "sortOrder": 33
+        },
+        {
+          "competencyId": "comp-se-ba-a-02-5",
+          "level": null,
+          "criteria": "Организует согласование нескольких команд и не подменяет решение владельца процесса своим.",
+          "sortOrder": 34
+        },
+        {
+          "competencyId": "comp-se-ba-b-01-5",
+          "level": null,
+          "criteria": "Держит требования выбранного решения для нескольких команд и не даёт тихо подменить согласованный объём.",
+          "sortOrder": 35
+        },
+        {
+          "competencyId": "comp-se-ba-b-02-5",
+          "level": null,
+          "criteria": "Согласует подготовку запуска для нескольких команд и не назначает дату при неснятом блокере.",
+          "sortOrder": 36
+        },
+        {
+          "competencyId": "comp-se-ba-b-03-5",
+          "level": null,
+          "criteria": "Задаёт нескольким командам, какие параметры изменения смотреть, и эскалирует срыв владельцу процесса.",
+          "sortOrder": 37
+        },
+        {
+          "competencyId": "comp-se-ba-b-04-5",
+          "level": null,
+          "criteria": "Согласует с владельцем процесса общий признак успеха для нескольких команд и фиксирует фактический итог.",
+          "sortOrder": 38
+        },
+        {
+          "competencyId": "comp-se-ba-b-05-5",
+          "level": null,
+          "criteria": "Держит актуальными стороны изменения нескольких команд и останавливает шаг, если решающая сторона больше не подтверждает решение.",
+          "sortOrder": 39
+        },
+        {
+          "competencyId": "comp-se-ba-c-001-5",
+          "level": null,
+          "criteria": "Задаёт нескольким командам, какие факты о проблеме нужны до выбора решения, и проверяет, что факты собраны.",
+          "sortOrder": 40
+        },
+        {
+          "competencyId": "comp-se-ba-c-002-5",
+          "level": null,
+          "criteria": "Фиксирует для нескольких команд одну формулировку проблемы и не даёт подменить её любимым решением заказчика.",
+          "sortOrder": 41
+        },
+        {
+          "competencyId": "comp-se-b-06-5",
+          "level": null,
+          "criteria": "Ведёт изменения требований нескольких команд так, чтобы согласованная версия была одна.",
+          "sortOrder": 42
+        },
+        {
+          "competencyId": "comp-se-b-07-5",
+          "level": null,
+          "criteria": "Задаёт нескольким командам программу испытаний очереди и не закрывает очередь при непройденном сценарии.",
+          "sortOrder": 43
+        },
+        {
+          "competencyId": "comp-se-b-08-5",
+          "level": null,
+          "criteria": "Держит требования подсистем для нескольких команд и не даёт закрыть требование без подтверждения владельца процесса.",
+          "sortOrder": 44
+        },
+        {
+          "competencyId": "comp-se-c-02-6",
+          "level": null,
+          "criteria": "Согласует картину текущей ситуации для нескольких команд и отделяет установленный факт от гипотезы.",
+          "sortOrder": 45
+        },
+        {
+          "competencyId": "comp-se-c-03-6",
+          "level": null,
+          "criteria": "Согласует концепцию для нескольких команд и показывает, какой вариант отвергнут до технического задания.",
+          "sortOrder": 46
+        },
+        {
+          "competencyId": "comp-se-c-01-6",
+          "level": null,
+          "criteria": "Выявляет требования и проектные решения на уровне нескольких команд и фиксирует границу изменения.",
+          "sortOrder": 47
+        },
+        {
+          "competencyId": "comp-se-c-04-6",
+          "level": null,
+          "criteria": "Готовит владельцу процесса выбор концепции: чем варианты отличаются по эффекту, риску и объёму, и не выбирает за него.",
+          "sortOrder": 48
+        },
+        {
+          "competencyId": "comp-se-c-05-6",
+          "level": null,
+          "criteria": "Собирает техническое задание на систему для нескольких команд из согласованной концепции и не включает в него невыбранный вариант.",
+          "sortOrder": 49
+        },
+        {
+          "competencyId": "comp-se-c-06-6",
+          "level": null,
+          "criteria": "Задаёт метод испытаний системы: какие сценарии обязательны, кто подтверждает результат и что считается несданным.",
+          "sortOrder": 50
+        },
+        {
+          "competencyId": "comp-se-ba-d-01-6",
+          "level": null,
+          "criteria": "Формирует возможные решения с признаком успеха для каждого и не выдаёт первое названное за единственное.",
+          "sortOrder": 51
+        },
+        {
+          "competencyId": "comp-se-ba-d-02-6",
+          "level": null,
+          "criteria": "Готовит обоснование выбора и фиксирует решение владельца процесса. Своё предпочтение от выбора владельца отделено.",
+          "sortOrder": 52
         }
       ]
     }

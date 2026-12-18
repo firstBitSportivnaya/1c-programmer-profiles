@@ -16,8 +16,6 @@ const NEW_COMPETENCIES = [
   "comp-inzhenernaya-samostoyatelnost-1s",
   "comp-sistemnyi-analiz-resheniya",
   "comp-biznes-analiz-resheniya",
-  "comp-se-vyyasnenie-potrebnosti",
-  "comp-se-realizaciya-i-priemka",
   "group-engineering-1c",
   "group-system-analysis",
   "group-business-analysis",
@@ -116,7 +114,7 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 8, profiles: 5, transitions: 11, assignments: 3 };
+    const expected = { jobs: 5, competencies: 6, profiles: 5, transitions: 11, assignments: 3 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }
