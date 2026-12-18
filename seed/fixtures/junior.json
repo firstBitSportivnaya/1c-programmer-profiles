@@ -234,6 +234,41 @@
       "description": null,
       "type": "professional",
       "parentId": "group-devops"
+    },
+    {
+      "id": "group-engineering-1c",
+      "name": "Инженерия 1С",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "group-system-analysis",
+      "name": "Системный анализ",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "group-business-analysis",
+      "name": "Бизнес-анализ",
+      "description": null,
+      "type": "professional",
+      "parentId": null
+    },
+    {
+      "id": "comp-se-domain",
+      "name": "Предметная область 1С",
+      "description": null,
+      "type": "professional",
+      "parentId": "group-business-analysis"
+    },
+    {
+      "id": "comp-se-problem",
+      "name": "Выявление причин бизнес-проблемы",
+      "description": null,
+      "type": "professional",
+      "parentId": "group-business-analysis"
     }
   ],
   "profiles": [
@@ -377,6 +412,18 @@
           "level": 1,
           "criteria": "Дорабатывает типовую через расширение по образцу: заимствует объект и добавляет свою процедуру, не меняя основную конфигурацию",
           "sortOrder": 22
+        },
+        {
+          "competencyId": "comp-se-domain",
+          "level": 1,
+          "criteria": "Прослеживает путь операции от документа до отчёта и объясняет на примере, почему итог зависит от даты проведения. Изменение бизнес-правила подтверждает владелец процесса. Самостоятельная смена правила не засчитывается.",
+          "sortOrder": 23
+        },
+        {
+          "competencyId": "comp-se-problem",
+          "level": 1,
+          "criteria": "Уточняет причину запроса у пользователя. На конкретном документе показывает расхождение и отделяет его от предложенного исправления.",
+          "sortOrder": 24
         }
       ]
     }

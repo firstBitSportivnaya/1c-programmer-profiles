@@ -146,6 +146,11 @@ INFOSTART_GROUPS = [
 # Обязанностям уровень не ставится — запрещено инвариантом.
 GRADE_ORDER = ("intern", "junior", "programmer", "senior", "lead")
 LEVEL_MATRIX = {
+    "comp-se-domain": (1, 1, 2, 2, 3),
+    "comp-se-problem": (None, 1, 1, 2, 2),
+    "comp-biznes-analiz-resheniya": (None, None, 2, 2, 3),
+    "comp-se-process": (None, None, None, 2, 2),
+    "comp-se-economics": (None, None, None, 2, 3),
     "comp-oop-i-algoritmy": (1, None, None, None, None),
     "comp-vysokourovnevyi-yazyk-programmirovaniya": (1, None, None, None, None),
     "comp-yazyk-sql": (1, None, None, None, None),
