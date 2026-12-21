@@ -6,21 +6,28 @@ const skill = "comp-navyki-programmirovaniya-na-yazyke-1s";
 const prof = "asg-cert-prof-platform";
 const spec = "asg-cert-spec-platform";
 
-test("для каждого экзамена в каталоге есть отдельная карточка", async ({ page }) => {
+test("в каталоге есть ровно 12 выбранных экзаменов 1С", async ({ page }) => {
+  const expected = [
+    "prof-platform", "prof-technology", "prof-bp", "prof-ut", "prof-zup", "prof-erp",
+    "spec-platform", "spec-ut", "spec-bp", "spec-zup",
+    "consultant-erp-management", "consultant-erp-production",
+  ].map((id) => `/assignments/asg-cert-${id}`);
   await page.goto("/assignments?q=1С%3A");
   const links = page.locator('a[href^="/assignments/asg-cert-"]');
-  await expect(links).toHaveCount(133);
+  await expect(links).toHaveCount(expected.length);
+  const paths = await links.evaluateAll((rows) => rows.map((row) => row.getAttribute("href")));
+  expect(paths.sort()).toEqual(expected.sort());
   const names = await links.allTextContents();
-  expect(new Set(names).size).toBe(133);
-  expect(names.filter((name) => name.startsWith("1С:Профессионал — "))).toHaveLength(101);
-  expect(names.filter((name) => name.startsWith("1С:Специалист — "))).toHaveLength(12);
-  expect(names.filter((name) => name.startsWith("1С:Специалист-консультант — "))).toHaveLength(20);
+  expect(new Set(names).size).toBe(expected.length);
+  expect(names.filter((name) => name.startsWith("1С:Профессионал — "))).toHaveLength(6);
+  expect(names.filter((name) => name.startsWith("1С:Специалист — "))).toHaveLength(4);
+  expect(names.filter((name) => name.startsWith("1С:Специалист-консультант — "))).toHaveLength(2);
 });
 
 for (const [exam, id, level, subject, competency] of [
   ["1С:Профессионал", prof, "1", "Платформа 1С:Предприятие 8", skill],
   ["1С:Специалист", spec, "2", "Платформа 1С:Предприятие 8", skill],
-  ["1С:Специалист-консультант", "asg-cert-consultant-kz-bp", "2", "Казахстан · Бухгалтерия", "comp-znanie-tipovyh-konfiguracii"],
+  ["1С:Специалист-консультант", "asg-cert-consultant-erp-management", "2", "1С:ERP · Управленческий учет", "comp-znanie-tipovyh-konfiguracii"],
 ] as const) {
   test(`${exam} · ${subject} находится через поиск и требует подтверждения сдачи`, async ({ page }) => {
     const title = `${exam} — ${subject}`;

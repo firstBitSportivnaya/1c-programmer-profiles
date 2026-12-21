@@ -121,7 +121,7 @@ function main() {
        FROM idp_assignments WHERE id LIKE 'asg-cert-%' ORDER BY id`,
     );
     const seededExams = examRows.all();
-    if (seededExams.length !== 133) errors.push("в seed ожидается 133 экзамена");
+    if (seededExams.length !== 12) errors.push("в seed ожидается 12 экзамена");
     const unreachable = sqlite.prepare(
       `SELECT a.id FROM idp_assignments a WHERE a.id LIKE 'asg-cert-%' AND NOT EXISTS (
         SELECT 1 FROM profile_skills s WHERE s.competency_id = a.competency_id AND s.level >= a.level
@@ -131,7 +131,7 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 148 };
+    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 27 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }
