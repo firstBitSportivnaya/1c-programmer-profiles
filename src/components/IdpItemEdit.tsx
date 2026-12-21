@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { deleteIdpItemAction, updateIdpItemAction } from "@/app/idp-actions";
 import { ActionForm } from "@/components/ActionForm";
+import { examMaterialsUrl } from "@/lib/exam-materials";
 import { DateField } from "@/components/DateField";
 
 /**
@@ -42,6 +43,7 @@ export function IdpItemEdit({
   status: ReactNode;
   confirm: ReactNode;
 }) {
+  const examUrl = examMaterialsUrl(learnText);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -73,7 +75,14 @@ export function IdpItemEdit({
             {open ? (
               <textarea className="field" name="learnText" form={formId} aria-label="Узнать" rows={3} defaultValue={learnText} />
             ) : (
-              <p className="whitespace-pre-wrap">{learnText}</p>
+              <p className="whitespace-pre-wrap">
+                {examUrl ? (
+                  <>
+                    {learnText.trimEnd().slice(0, -examUrl.length)}
+                    <a className="link-accent" href={examUrl}>Материалы экзамена на сайте 1С</a>
+                  </>
+                ) : learnText}
+              </p>
             )}
             {learnExtra}
           </td>
