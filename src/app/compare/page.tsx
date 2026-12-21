@@ -1,4 +1,4 @@
-import { compareJobs, getJob, jobsWithProfiles } from "@/lib/queries";
+import { businessProfileSkills, compareJobs, getJob, groupedProfile, jobsWithProfiles } from "@/lib/queries";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,6 +36,11 @@ export default async function ComparePage({
   const result = a && b ? compareJobs(a, b) : null;
   const aJob = a ? getJob(a) : null;
   const bJob = b ? getJob(b) : null;
+  const otherJob = a === "architect" ? b : b === "architect" ? a : null;
+  const showTransition = (otherJob === "lead" || otherJob === "se-lead") &&
+    businessProfileSkills(groupedProfile("architect")?.technical ?? []).some(({ tasks }) =>
+      tasks.some((task) => task.id === "asg-architect-transition"),
+    );
 
   return (
     <div className="space-y-6">
@@ -72,6 +77,9 @@ export default async function ComparePage({
         <p className="muted">Сравнивать можно только должности с заполненным профилем.</p>
       ) : result ? (
         <div className="panel panel-pad overflow-x-auto">
+          {showTransition && (
+            <a href="/jobs/architect/profile#transition-plan">Задание на план перехода</a>
+          )}
           <table className="compare-table">
             <thead>
               <tr>

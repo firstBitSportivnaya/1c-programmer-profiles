@@ -53,6 +53,8 @@ export const PREREQUISITES: readonly (readonly [parent: string, child: string])[
   ["comp-se-domain", "comp-se-problem"],
   ["comp-se-problem", "comp-se-process"],
   ["comp-se-process", "comp-se-economics"],
+  ["comp-se-process", "comp-target-business-architecture"],
+  ["comp-target-business-architecture", "comp-transition-plan"],
   ["comp-dokumentirovanie-arhitektury", "comp-arhitektura-resheniya-granicy-sistem-i-konturov"],
   ["comp-arhitektura-resheniya-granicy-sistem-i-konturov", "comp-nefunkcionalnye-trebovaniya-i-sravnenie-reshenii"],
 

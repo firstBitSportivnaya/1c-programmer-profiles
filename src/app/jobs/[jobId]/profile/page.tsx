@@ -8,6 +8,7 @@ import { CompetencyLinks } from "@/components/CompetencyLinks";
 import { getSessionEmployee } from "@/lib/auth";
 import { Fragment } from "react";
 import {
+  businessProfileSkills,
   clusterSkillRows,
   getJob,
   groupedProfile,
@@ -195,16 +196,12 @@ function Section({
 }
 
 function BusinessBasics({ rows }: { rows: ProfileSkillRow[] }) {
-  const skills = rows.filter((row) => row.competency.parentId === "group-business-analysis");
+  const skills = businessProfileSkills(rows);
   if (!skills.length) return null;
-  const assignments = listActiveIdpAssignmentsFor(skills.map((row) => row.competency.id));
   return (
     <section className="panel panel-pad space-y-4">
       <h2 className="section-title">Бизнес-архитектура</h2>
-      {skills.map(({ competency, skill }) => {
-        const tasks = assignments.filter(
-          (task) => task.competencyId === competency.id && task.level != null && task.level <= (skill.level ?? 0),
-        );
+      {skills.map(({ competency, skill, tasks }) => {
         return (
           <div key={competency.id} className="space-y-2">
             <h3 className="font-medium">{competency.name}</h3>
@@ -212,8 +209,9 @@ function BusinessBasics({ rows }: { rows: ProfileSkillRow[] }) {
             {tasks.length > 0 && (
               <ul className="space-y-2">
                 {tasks.map((task) => (
-                  <li key={task.id}>
+                  <li key={task.id} id={task.id === "asg-architect-transition" ? "transition-plan" : undefined}>
                     <p className="font-medium">{task.name}</p>
+                    {task.id === "asg-architect-transition" && <p>{task.learnText}</p>}
                     <p className="muted">Уровень {task.level} · {task.verifyText}</p>
                   </li>
                 ))}
@@ -331,7 +329,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ jobId:
           links={links}
         />
       </ExpandAll>
-      {PROGRAMMER_JOBS.has(jobId) ? <BusinessBasics rows={grouped.technical} /> : null}
+      {PROGRAMMER_JOBS.has(jobId) || jobId === "architect" ? <BusinessBasics rows={grouped.technical} /> : null}
       {SOLUTION_JOBS.has(jobId) ? <VectorDirections rows={grouped.technical} /> : null}
       {admin ? <JobAdminPanel job={job} /> : null}
     </article>

@@ -574,6 +574,18 @@ export function listActiveIdpAssignmentsFor(competencyIds: string[]) {
     .all();
 }
 
+export function businessProfileSkills(rows: ProfileSkillRow[]) {
+  const skills = rows.filter((row) => row.competency.parentId === "group-business-analysis");
+  const assignments = listActiveIdpAssignmentsFor(skills.map((row) => row.competency.id));
+  return skills.map(({ competency, skill }) => ({
+    competency,
+    skill,
+    tasks: assignments.filter(
+      (task) => task.competencyId === competency.id && task.level != null && task.level <= (skill.level ?? 0),
+    ),
+  }));
+}
+
 export function getIdpAssignment(id: string) {
   ensureSchema();
   return getDb().select().from(idpAssignments).where(eq(idpAssignments.id, id)).get();
