@@ -119,7 +119,7 @@ function main() {
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 14 };
+    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 15 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }

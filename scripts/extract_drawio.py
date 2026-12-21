@@ -197,6 +197,13 @@ LEVEL_MATRIX = {
 # Здесь уровень задаётся плоско, без лестницы грейдов.
 PROFILE_LEVELS: dict[str, dict[str, int]] = {
     "architect": {
+        "comp-se-domain": 3,
+        "comp-se-problem": 3,
+        "comp-biznes-analiz-resheniya": 3,
+        "comp-se-process": 3,
+        "comp-se-economics": 3,
+        "comp-target-business-architecture": 3,
+        "comp-transition-plan": 3,
         "comp-vladenie-sredstvami-razrabotki-i-administrirovaniya-platformy-1s-8-3": 3,
         "comp-navyki-programmirovaniya-na-yazyke-1s": 3,
         "comp-znanie-yazyka-zaprosov-1s": 3,
