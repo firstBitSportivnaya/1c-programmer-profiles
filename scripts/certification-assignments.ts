@@ -64,7 +64,7 @@ export const CERTIFICATION_ASSIGNMENTS = Object.entries(formats).flatMap(([forma
       competencyId: skills[skill],
       name,
       level: exam.level,
-      learnText: `Проверьте условия допуска и актуальную редакцию экзамена «${name}». ${exam.preparation}\n${exam.url}`,
+      learnText: `Проверьте условия допуска и актуальную редакцию экзамена «${name}». ${exam.preparation} Разберите ошибки и повторите задания, которые вызвали затруднения.\n${exam.url}`,
       verifyText: `Сдайте экзамен «${name}». Предъявите руководителю сертификат или официальное подтверждение сдачи. Сверьте направление и дату. Запись, курс, пробный билет и сертификат другого экзамена не засчитываются.`,
     };
   }),

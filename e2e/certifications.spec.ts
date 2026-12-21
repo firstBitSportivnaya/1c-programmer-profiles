@@ -36,15 +36,18 @@ for (const [exam, id, level, subject, competency] of [
     await expect(page).toHaveURL(new RegExp(`/assignments/${id}$`));
     await expect(page.locator('select[name="competencyId"]')).toHaveValue(competency);
     await expect(page.locator('select[name="level"]')).toHaveValue(level);
-    await expect(page.locator('textarea[name="learnText"]')).toHaveValue(/https:\/\/(uc1\.)?1c\.ru\//);
+    const preparation = page.locator('textarea[name="learnText"]');
+    await expect(preparation).toHaveValue(/https:\/\/(uc1\.)?1c\.ru\//);
+    await expect(preparation).toHaveValue(/Разберите ошибки и повторите задания, которые вызвали затруднения\./);
     await expect(page.getByRole("link", { name: "Материалы экзамена на сайте 1С" })).toHaveAttribute(
       "href",
       exam === "1С:Профессионал" ? "https://uc1.1c.ru/ekzameny-1s/prof/" : "https://1c.ru/spec/texts/ekz_1c_spec.htm",
     );
     const criteria = page.locator('textarea[name="verifyText"]');
-    await expect(criteria).toHaveValue(/сертификат/i);
-    await expect(criteria).toHaveValue(/дату/i);
-    await expect(criteria).toHaveValue(/пробн/i);
+    await expect(criteria).toHaveValue(
+      `Сдайте экзамен «${title}». Предъявите руководителю сертификат или официальное подтверждение сдачи. ` +
+        "Сверьте направление и дату. Запись, курс, пробный билет и сертификат другого экзамена не засчитываются.",
+    );
   });
 }
 
