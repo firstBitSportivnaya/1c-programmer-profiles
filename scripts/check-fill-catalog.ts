@@ -116,10 +116,22 @@ function main() {
          VALUES ('idp-keep', 'emp-keep', 'programmer', 'senior', 'emp-keep', '2026-01-01', '2026-06-01', 'active', 1)`,
       )
       .run();
+    const examRows = sqlite.prepare(
+      `SELECT id, competency_id, name, learn_text, verify_text, level, archived
+       FROM idp_assignments WHERE id LIKE 'asg-cert-%' ORDER BY id`,
+    );
+    const seededExams = examRows.all();
+    if (seededExams.length !== 12) errors.push("в seed ожидается 12 экзамена");
+    const unreachable = sqlite.prepare(
+      `SELECT a.id FROM idp_assignments a WHERE a.id LIKE 'asg-cert-%' AND NOT EXISTS (
+        SELECT 1 FROM profile_skills s WHERE s.competency_id = a.competency_id AND s.level >= a.level
+      )`,
+    ).all();
+    if (unreachable.length) errors.push(`вне уровней профилей: ${JSON.stringify(unreachable)}`);
     stripNewCatalog();
     const before = fingerprint();
     const first = ensureMissingCatalog(now());
-    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 15 };
+    const expected = { jobs: 5, competencies: 39, profiles: 5, transitions: 11, assignments: 27 };
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (first[key] !== expected[key]) errors.push(`первый проход ${key}: ${first[key]}, ожидалось ${expected[key]}`);
     }
@@ -130,7 +142,15 @@ function main() {
       const row = profileSize.get(jobId) as { n: number };
       if (row.n !== size) errors.push(`профиль ${jobId}: ${row.n} строк, ожидалось ${size}`);
     }
+    if (JSON.stringify(examRows.all()) !== JSON.stringify(seededExams)) {
+      errors.push("задания экзаменов в seed и после обновления различаются");
+    }
+    const examId = "asg-cert-prof-platform";
+    sqlite.prepare("UPDATE idp_assignments SET name = ?, archived = 1 WHERE id = ?").run("Своё название", examId);
     const second = ensureMissingCatalog(now());
+    if (!sqlite.prepare("SELECT 1 FROM idp_assignments WHERE id = ? AND name = ? AND archived = 1").get(examId, "Своё название")) {
+      errors.push("повторный проход потерял правки экзамена");
+    }
     for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
       if (second[key] !== 0) errors.push(`повторный проход ${key}: ${second[key]}, ожидалось 0`);
     }

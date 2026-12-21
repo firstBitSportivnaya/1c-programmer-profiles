@@ -1,3 +1,4 @@
+import { examMaterialsUrl } from "@/lib/exam-materials";
 import { notFound, redirect } from "next/navigation";
 import { ActionForm } from "@/components/ActionForm";
 import { AssignmentTestFields } from "@/components/AssignmentTestFields";
@@ -22,6 +23,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ ass
     ? listed
     : [{ id: row.competencyId, name: competency?.name ?? row.competencyId }, ...listed];
   const test = listAssignmentTest(row.id);
+  const examUrl = examMaterialsUrl(row.learnText);
 
   return (
     <div className="space-y-6">
@@ -33,6 +35,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ ass
       <div className="page-kicker">
         <span className="pulse-dot" />
         <h1 className="page-title">{row.name}</h1>
+        {examUrl && <a className="link-accent" href={examUrl}>Материалы экзамена на сайте 1С</a>}
       </div>
       {row.archived !== 0 ? (
         <p>
